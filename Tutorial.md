@@ -36,7 +36,7 @@ Optional args are specified in a key-value fashion. Available optional args:
 
 For example:
 
-    lein droid new clojuroid org.stuff.clojuroid :activity MyActivity :min-sdk 11 app-name ClojureMeetsAndroid
+    lein droid new clojuroid org.stuff.clojuroid :activity MyActivity :min-sdk 11 :app-name ClojureMeetsAndroid
 
 ## Exploring project.clj##
 
