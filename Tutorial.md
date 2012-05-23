@@ -2,7 +2,7 @@
 
 ## Installation ##
 
-Currently **lein-droid** works only in Leiningen 2.0. To install **lein-droid** as a plugin open your `~/.lein/profiles.clj` file and insert the following line into the plugins section:
+Currently **lein-droid** works only with Leiningen 2.0. To install **lein-droid** as a plugin open your `~/.lein/profiles.clj` file and insert the following line into the plugins section:
 
     [lein-droid "0.0.1"]
 
