@@ -98,3 +98,10 @@ Or switch to any other namespace with (ns ...) command. That's all, now you are 
 
 **NOTE:** When you connect to the device with REPLy you'll find yourself in a non-existing namespace and see some errors. That will soon be fixed. Except this the REPL is fully functional.
 
+## Troubleshooting ##
+
+If something strange goes on, try to execute the command with the DEBUG variable set to 1 (I guess it is *NIX-only. For Windows you need to find out how to set the shell-local variables). For example:
+
+    DEBUG=1 lein droid apk
+
+This will provide the additional information and will show the exact shell commands that are spawned by the plugin.
