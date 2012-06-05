@@ -96,7 +96,15 @@ The second command connects to the nREPL server using REPLy client. If all goes 
 
 Or switch to any other namespace with (ns ...) command. That's all, now you are able to execute Clojure code in a REPL on the Android device!
 
-**NOTE:** When you connect to the device with REPLy you'll find yourself in a non-existing namespace and see some errors. That will soon be fixed. Except this the REPL is fully functional.
+### Choosing the device
+
+By default if you have only one device/emulator currently attached to your computer, the tasks `install`, `run` and `forward-port` will run against it. If there are multiple devices attached you will be prompted to choose the correct device from the list.
+
+You can save some time (that is spent by lein-droid for running `adb devices`) by providing the special flags to the task. For example if there is only one actual device connected you can call the tasks in this way: `lein droid install -d` or for the only emulator: `lein droid install -e`. You can even directly specify the device in the command by its serial number:
+
+    lein droid run -s I29751849af4
+
+Note that subtasks don't share any information between them, so if you have two devices and you run `lein droid install, droid run, droid forward-port` you will be prompted to choose the device **three times**. To avoid this you can either specify the flag for each subtask or use the `lein droid doall` meta-task which executes all above-mentioned tasks asks for device only once.
 
 ## Troubleshooting ##
 
