@@ -52,17 +52,17 @@ For the development the debug keystore is used. It is usually located in the `~/
 
 You can also notice that the `:dev` profile contains nREPL dependency. It is so because the REPL is only accessible while you develop the application, and doesn't go into the release to avoid the overhead.
 
-## Compilation/building ##
+## Compilation/building #
 
 In order to compile/build your project execute the following:
 
     lein droid build
 
-This AOT-compiles the Java files (if available), and all the Clojure files including all dependencies. This takes some time (but only for the first time), and it is specific for the development build - the release version will include only those compiled files that are used.
+This creates R.java file from the resources, compiles the Java files (if available), and all the Clojure files including all dependencies. This takes some time (but only for the first time), and it is specific for the development build - the release version will include only those compiled files that are used.
 
 After the compilation a DEX file is created. This is the most time-consuming operation in the whole process, it fully loads CPU and may last up to 2 minutes. The good thing is that you won't have to do it often since you'll have a REPL available.
 
-**NOTE:** You can run two commands separately by executing `lein droid compile` and `lein droid create-dex`.
+**NOTE:** You can run two commands separately by executing `lein droid code-gen`, `lein droid compile` and `lein droid create-dex`.
 
 ## Packaging ##
 
