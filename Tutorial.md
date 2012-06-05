@@ -104,7 +104,7 @@ You can save some time (that is spent by lein-droid for running `adb devices`) b
 
     lein droid run -s I29751849af4
 
-Note that subtasks don't share any information between them, so if you have two devices and you run `lein droid install, droid run, droid forward-port` you will be prompted to choose the device **three times**. To avoid this you can either specify the flag for each subtask or use the `lein droid doall` meta-task which executes all above-mentioned tasks asks for device only once.
+**NOTE:** subtasks don't share any information between them, so if you have two devices and you run `lein droid install, droid run, droid forward-port` you will be prompted to choose the device **three times**. To avoid this you can either specify the flag for each subtask or use the `lein droid deploy` meta-task which executes all above-mentioned tasks and asks for device only once.
 
 ## Troubleshooting ##
 
