@@ -72,7 +72,21 @@ To create an APK file of your application run this command:
 
 It will crunch the resource, package them, create an APK file, sign it (with the debug or a real key - depends on the profile you use) and zipaligns it. The result file will be called **ApplicatioName-debug.apk** (for the debug build) or **ApplicationName.apk** (for the release build).
 
-**NOTE:** For now changing the build type using `with-profiles` doesn't work, so the only way to do a release build is to run `lein droid release` (see below).
+## Releasing ##
+
+In order to make a release version of your application execute the following command:
+
+    lein droid release
+
+Debug versions are automatically signed with debug.keystore which has a standard password and parameters. For the release version you need to obtain/create the personalized keystore.
+You can read a detailed information on what is a keystore and why do need signing your applications [here](http://developer.android.com/guide/publishing/app-signing.html).
+
+To create a personal keystore execute this:
+
+    keytool -genkey -keystore "/path/to/keystore/file" -alias "the_alias_for_you_key" -validity 36500
+
+The last parameter _validity_ specifies in days for how long should the key be valid. In the example we set it to be 100 years.
+After you execute the command you will be asked a few more questions, and after the keystore will be generated.
 
 ## Installing/running ##
 
