@@ -4,7 +4,7 @@
 
 Currently **lein-droid** works only with Leiningen 2.0. To install **lein-droid** as a plugin open your `~/.lein/profiles.clj` file and insert the following line into the plugins section:
 
-    [lein-droid "0.0.2"]
+    [lein-droid "0.0.5"]
 
 Now, the first time you try to use the `droid` task Leiningen will automatically download the plugin from Clojars.
 
