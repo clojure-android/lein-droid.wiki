@@ -193,6 +193,43 @@
 
    : lein droid release -s I29751849af4
 
+** Libraries and source dependencies
+
+   lein-droid can handle source (project) dependencies as well. First
+   you need to go to the dependency directory and initialize a project
+   by running:
+
+   : lein init
+
+   This will create =project.clj= file with a library flag.
+
+   Then go to your main project, open its project.clj and add this
+   line to the =:android= map:
+
+   : :project-dependencies [ "/path/to/library/project" ]
+
+   You can specify multiple project dependencies there.
+
+   That's all you have to do. Next time you run compilation/building
+   tasks in your project all the dependency projects will be
+   automatically compiled, and their resources will be included into
+   your application.
+
+** Compatibility
+
+   To build your Android/Clojure project with Ant you need to have all
+   the dependency libraries in project's =libs/= folder. lein-droid
+   can gather the libraries automatically with the following subtask:
+
+   : lein droid gather-dependencies :dir libs_directory
+
+   If =:dir= option is not provided then =libs/= will be used by
+   default.
+
+   Note that this subtask copies only one version of the library since
+   Android DEX format doesn't allow keeping two versions of the
+   library in one project.
+
 ** Troubleshooting
 
    If something strange goes on, try to execute the command with the
