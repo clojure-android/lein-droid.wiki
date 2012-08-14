@@ -6,7 +6,7 @@
    lein-droid as a plugin open your `~/.lein/profiles.clj` file and
    insert the following line into the plugins section:
 
-   : [lein-droid "0.1.0-beta1"]
+   : [lein-droid "0.0.9"]
 
    Now, the first time you try to use the =droid= task Leiningen will
    automatically download the plugin from Clojars.
@@ -146,7 +146,7 @@
    The application will start and run the REPL server by default. To
    connect to it run the following command:
 
-   : lein droid forward-port, droid repl
+   : lein do droid forward-port, droid repl
 
    The first command binds the port on the device to the port on the
    computer (by default they are both 9999). You only have to run this
