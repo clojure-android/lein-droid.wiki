@@ -22,6 +22,13 @@
 
    For the latter variant put the same line into the project's root.
 
+*** Notice for 64-bit Linux users
+
+    You might have problems with running Android SDK on a 64-bit
+    system. On my Arch Setup it was enough for me to install
+    lib32-ncurses from *multilib* repository. Here's the [[http://dev.fuzzee.co.uk/2011/05/android-sdk-on-64bit-fedora-14/][guide]] how
+    to deal with this on Fedora (thanks to Przemysław Wojnowski for this).
+
 ** Creating a new project
 
    To create a new Android project execute the following command:
