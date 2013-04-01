@@ -78,6 +78,17 @@
    develop the application, and doesn't go into the release to avoid
    the overhead.
 
+** Quick start
+
+   To compile, build and deploy with one command use:
+
+   : lein droid doall
+
+   This is the command to go from source code to a running application
+   on your device with REPL ready. You'll use it most of the time when
+   finer-grained build process is not necessary. In case it is, next
+   paragraphs describe building step-by-step.
+
 ** Compilation/building
 
    In order to compile/build your project execute the following:
@@ -107,37 +118,8 @@
    It will crunch the resource, package them, create an APK file, sign
    it (with the debug or a real key - depends on the profile you use)
    and zipaligns it. The result file will be called
-   *ApplicatioName-debug.apk* (for the debug build) or
+   *ApplicationName-debug.apk* (for the debug build) or
    *ApplicationName.apk* (for the release build).
-
-** Releasing
-
-   In order to make a release version of your application execute the following command:
-
-   : lein droid release
-
-   This command executes =build=, =apk= and =deploy= subtasks against
-   the project. If you would like to execute specific subtasks in the
-   release mode, just specify their names after:
-
-   : lein droid release apk install run
-
-   Debug versions are automatically signed with debug.keystore which
-   has a standard password and parameters. For the release version you
-   need to obtain/create the personalized keystore.
-
-   You can read a detailed information on what is a keystore and why
-   do need signing your applications [[http://developer.android.com/guide/publishing/app-signing.html][here]].
-
-   To create a personal keystore execute this:
-
-   : keytool -genkey -keystore "/path/to/keystore/file" -alias "the_alias_for_you_key" -validity 36500
-
-   The last parameter /validity/ specifies in days for how long should
-   the key be valid. In the example we set it to be 100 years.
-
-   After you execute the command you will be asked a few more
-   questions, and after the keystore will be generated.
 
 ** Installing/running
 
@@ -173,6 +155,35 @@
    That's all, now you are able to execute Clojure code in a REPL on
    the Android device!
 
+** Releasing
+
+   In order to make a release version of your application execute the following command:
+
+   : lein droid release
+
+   This command executes =build=, =apk= and =deploy= subtasks against
+   the project. If you would like to execute specific subtasks in the
+   release mode, just specify their names after:
+
+   : lein droid release apk install run
+
+   Debug versions are automatically signed with debug.keystore which
+   has a standard password and parameters. For the release version you
+   need to obtain/create the personalized keystore.
+
+   You can read a detailed information on what is a keystore and why
+   do need signing your applications [[http://developer.android.com/guide/publishing/app-signing.html][here]].
+
+   To create a personal keystore execute this:
+
+   : keytool -genkey -keystore "/path/to/keystore/file" -alias "the_alias_for_you_key" -validity 36500
+
+   The last parameter /validity/ specifies in days for how long should
+   the key be valid. In the example we set it to be 100 years.
+
+   After you execute the command you will be asked a few more
+   questions, and after the keystore will be generated.
+
 ** Choosing the device
 
    By default if you have only one device/emulator currently attached
@@ -182,7 +193,7 @@
 
    You can save some time (that is spent by lein-droid for running
    =adb devices=) by providing the special flags to the task. For
-   example if there is only one actual device connected you can call
+   example if there is only one physical device connected you can call
    the tasks in this way: =lein droid install -d= or for the only
    emulator: =lein droid install -e=. You can even directly specify
    the device in the command by its serial number:
