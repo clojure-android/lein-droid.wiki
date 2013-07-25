@@ -1,16 +1,30 @@
 
-**** \nbsp; project.clj options
+**** project.clj options
 
     - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#android][:android]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#aot][:aot]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#aot-exclude-ns][:aot-exclude-ns]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#assets-path][:assets-path]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dex-opts][:dex-opts]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#enable-dynamic-compilation][:enable-dynamic-compilation]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#external-classes-paths][:external-classes-paths]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#external-res-paths][:external-res-paths]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#force-dex-optimize][:force-dex-optimize]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#key-alias][:key-alias]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keypass][:keypass]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keystore-path][:keystore-path]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#library][:library]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#native-libraries-paths][:native-libraries-paths]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#project-dependencies][:project-dependencies]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-device-port][:repl-device-port]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-local-port][:repl-local-port]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#res-path][:res-path]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#resource-jars-paths][:resource-jars-paths]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#sdk-path][:sdk-path]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#start-nrepl-server][:start-nrepl-server]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#target-version][:target-version]]
+      - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#use-google-api][:use-google-api]]
     - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dependencies][:dependencies]]
     - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#java-only][:java-only]]
     - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#profiles][:profiles]]
     - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#warn-on-reflection][:warn-on-reflection]]
-
-
-
-
-
-
-
-
