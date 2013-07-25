@@ -1,5 +1,3 @@
-* Tutorial
-
 ** Installation
 
    Currently *lein-droid* works only with Leiningen 2.0. To install
@@ -56,30 +54,18 @@
 
    : lein droid new clojuroid org.stuff.clojuroid :activity MyActivity :target-sdk 11 :app-name ClojureMeetsAndroid
 
-** Exploring project.clj
+** Initial configuration
 
    When a new project is created, =project.clj= is created
    automatically almost ready to be used. The only thing you have to
-   change is to specify the path to your private keystore and key
-   alias under the =:release= profile. It is needed to sign your
-   release version of the application. When signing you will be
+   change is to specify the path to your Android SDK.
+
+   You will also eventually have to set the path to private keystore
+   and key alias under the =:release= profile. It is needed to sign
+   your release version of the application. When signing you will be
    prompted a store password and a key password.
 
-   For the development the debug keystore is used. It is usually
-   located in the =~/.android/debug.keystore= and the key alias is
-   =androiddebugkey=. Though you can change this variables by editing
-   the =:dev= profile in the =project.clj=. For example:
-
-   : :dev { ...
-   :        :android { ...
-   :                   :keystore-path "path/to/debug/keystore"
-   :                   :key-alias "customkeyalias"
-   :                   ...
-
-   You can also notice that the =:dev= profile contains nREPL
-   dependency. It is so because the REPL is only accessible while you
-   develop the application, and doesn't go into the release to avoid
-   the overhead.
+   For the full list of supported options see [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options][this file]].
 
 ** Quick start
 
@@ -254,9 +240,7 @@
 ** Troubleshooting
 
    If something strange goes on, try to execute the command with the
-   DEBUG variable set to 1 (I guess it is *NIX-only. For Windows you
-   need to find out how to set the shell-local variables). For
-   example:
+   DEBUG environment variable set to 1. For example, on *NIX machine:
 
    : DEBUG=1 lein droid apk
 
