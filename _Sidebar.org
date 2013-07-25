@@ -1,5 +1,5 @@
 
-**** project.clj
+****  project.clj options
 
     1. [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#android][:android]]
     2. [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dependencies][:dependencies]]
