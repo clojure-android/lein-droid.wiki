@@ -1,7 +1,11 @@
 project.clj
 
- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#android][:android]]
- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dependencies][:dependencies]]
- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#java-only][:java-only]]
- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#profiles][:profiles]]
- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#warn-on-reflection][:warn-on-reflection]]
+ [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#android][1. :android]]
+
+ [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dependencies][2. :dependencies]]
+
+ [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#java-only][3. :java-only]]
+
+ [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#profiles][4. :profiles]]
+
+ [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#warn-on-reflection][5. :warn-on-reflection]]
