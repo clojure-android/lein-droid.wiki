@@ -183,15 +183,15 @@ different lein-droid options.
 
 *** :support-libraries
 
-    Its value should be a vector of support libraries' versions that
-    should be included into your project. Currently there are five
-    support libraries:
+    Its value should be a vector of strings which describe support
+    libraries' versions that should be included into your project.
+    Currently there are five support libraries:
 
-    - ="v4"=
-    - ="v7-appcompat"=
-    - ="v7-gridlayout"=
-    - ="v7-mediarouter"=
-    - ="v13"=
+    - =v4=
+    - =v7-appcompat=
+    - =v7-gridlayout=
+    - =v7-mediarouter=
+    - =v13=
 
     N.B.: I'm not sure v7-* libraries will work this way since they
     also have resources to included. Most probably to use v7 support
