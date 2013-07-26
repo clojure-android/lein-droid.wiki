@@ -37,6 +37,7 @@
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#resource-jars-paths][:resource-jars-paths]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#sdk-path][:sdk-path]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#start-nrepl-server][:start-nrepl-server]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#storepass][:storepass]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#target-version][:target-version]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#use-google-api][:use-google-api]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dependencies][:dependencies]]

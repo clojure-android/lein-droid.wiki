@@ -81,6 +81,9 @@ different lein-droid options.
     You should set this option only for the =:release= profile, since
     =:dev= profile uses special debug key for signing applications.
 
+    It is better to set this option in =~/.lein/profiles.clj= for
+    better repeatability.
+
 *** :keypass
 
     This options can contain a password to your key in the private
@@ -88,6 +91,9 @@ different lein-droid options.
 
     If not set, you will be asked for the password during release
     build which is a more secure method.
+
+    If you still decide to use this option, specify it in
+    =~/.lein/profiles.clj= to avoid exposing your password.
 
 *** :keystore-path
 
@@ -97,6 +103,9 @@ different lein-droid options.
 
     You should set this option only for the =:release= profile, since
     =:dev= profile uses special debug key for signing applications.
+
+    It is better to set this option in =~/.lein/profiles.clj= for
+    better repeatability.
 
 *** :library
 
@@ -161,6 +170,17 @@ different lein-droid options.
     If not set, you will be asked for the password during release
     build which is a more secure method.
 
+*** :storepass
+
+    This options can contain a password to your private keystore. It
+    is not advised to use this option.
+
+    If not set, you will be asked for the password during release
+    build which is a more secure method.
+
+    If you still decide to use this option, specify it in
+    =~/.lein/profiles.clj= to avoid exposing your password.
+
 *** :target-version
 
     This option should be a number which specifies the version of
@@ -171,7 +191,6 @@ different lein-droid options.
 
     Set this option to true if you intend to use additional Google
     APIs like Maps or Google Play Services.
-
 
 ** :dependencies
 
