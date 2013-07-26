@@ -4,7 +4,7 @@
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
-   : [lein-droid "0.1.0-preview5"]
+   : [lein-droid "0.2.0-SNAPSHOT"]
 
    Now, the first time you try to use the =droid= task Leiningen will
    automatically download the plugin from Clojars.

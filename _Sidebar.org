@@ -1,4 +1,3 @@
-
 *Tutorial*
 
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#installation][Installation]]
