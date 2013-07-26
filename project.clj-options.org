@@ -207,14 +207,14 @@ different lein-droid options.
     You can also use a keyword instead of a number for certain SDK
     versions. Here's the mapping:
 
-    | Keyword      | Version number |
-    |--------------+----------------|
-    | :froyo       |              8 |
-    | :gingerbread |             10 |
-    | :honeycomb   |             13 |
-    | :ics         |             15 |
-    | :jelly-bean  |             17 |
-    |--------------+----------------|
+    | Keyword        | Version number |
+    |----------------+----------------|
+    | =:froyo=       |              8 |
+    | =:gingerbread= |             10 |
+    | =:honeycomb=   |             13 |
+    | =:ics=         |             15 |
+    | =:jelly-bean=  |             17 |
+
 
 *** :use-google-api
 
