@@ -41,7 +41,9 @@
    specify a custom application name in the optional args.
 
    Package name is the name of the package which your application will
-   belong to.
+   belong to. Package name should have at least two levels (like 
+   `foo.bar`) and not contain any hyphens (underscores can be used 
+   instead).
 
    Optional args are specified in a key-value fashion. Available
    optional args:
