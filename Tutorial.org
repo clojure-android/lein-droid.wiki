@@ -6,7 +6,11 @@
 
    : [lein-droid "0.2.0-SNAPSHOT"]
 
-   Now, the first time you try to use the =droid= task Leiningen will
+   If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
+
+   : {:user {:plugins [[lein-droid "0.2.0-SNAPSHOT"]]}}
+
+   Now, the first time you try to use the =droid= task, Leiningen will
    automatically download the plugin from Clojars.
 
    *NB: Before you proceed, please make sure you have JDK6 installed 
