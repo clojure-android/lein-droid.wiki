@@ -252,3 +252,13 @@
 
    This will provide the additional information and will show the
    exact shell commands that are spawned by the plugin.
+
+   To troubleshoot problems on the device you can use the following
+   Android SDK command:
+
+   : <sdk-path>/platform-tools/adb logcat
+
+   This will print device log into console. It is ongoing, so you can
+   execute this command, then perform some lein-droid tasks while
+   Logcat continues logging. This is also useful to discover problems
+   related to app installation onto a device.
