@@ -4,15 +4,15 @@
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
-#+begin_html
-<p><center><a href="https://clojars.org/lein-droid"><img src="http://hatchery.bytopia.org/clojars/lein-droid.svg" align="center"></img></url></center></p>
-#+end_html
+   #+begin_html
+   <p><center><a href="https://clojars.org/lein-droid"><img src="http://hatchery.bytopia.org/clojars/lein-droid.svg" align="center"></img></url></center></p>
+   #+end_html
 
    If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
 
-#+begin_src clojure
+   #+begin_src clojure
 {:user {:plugins [ [lein-droid "whatever-the-last-version-is"] ]}}
-#+end_src
+   #+end_src
 
    Now, the first time you try to use the =droid= task, Leiningen will
    automatically download the plugin from Clojars.
@@ -27,9 +27,9 @@
    =project.clj=). For the first option put this line into the =:user=
    profile:
 
-#+begin_src clojure
+   #+begin_src clojure
 :android {:sdk-path "/home/unlogic/Software/android-sdk-linux_x86"}
-#+end_src
+   #+end_src
    For the latter variant put the same line into the project's root.
 
 *** Notice for 64-bit Linux users
@@ -107,7 +107,7 @@
    to do it often since you'll have a REPL available.
 
    *NOTE:* You can run the commands separately by executing =lein
-    droid code-gen=, =lein droid compile= and =lein droid create-dex=.
+   droid code-gen=, =lein droid compile= and =lein droid create-dex=.
 
 ** Packaging
 
@@ -146,7 +146,7 @@
    If all goes well you'll see a REPL prompt. Then execute:
 
    #+begin_src clojure
-   (in-ns 'your_application_namespace)
+(in-ns 'your_application_namespace)
    #+end_src
 
    Or switch to any other namespace with (ns ...) command.
@@ -226,9 +226,9 @@
    Then go to your main project, open its project.clj and add this
    line to the =:android= map:
 
-#+begin_src clojure
+   #+begin_src clojure
 :project-dependencies [ "/path/to/library/project" ]
-#+end_src
+   #+end_src
 
    You can specify multiple project dependencies there.
 
