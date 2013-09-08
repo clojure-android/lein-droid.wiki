@@ -233,12 +233,12 @@ different lein-droid options.
    #+end_src
 
    There are two main dependencies that are crucial for
-   Clojure/Android development (you can get without them, but it won't
-   get much fun). First is *org.clojure-android/clojure*, which is a
-   special Clojure build that enables dynamic compilation on Android.
-   Apart from that there are no other changes, so consider which
-   version to use the same as you do it for regular Clojure. You can
-   view all version here.
+   Clojure/Android development (you can get a working setup without
+   them, but it won't be much fun). First is
+   *org.clojure-android/clojure*, which is a special Clojure build
+   that enables dynamic compilation on Android. Apart from that there
+   are no other changes, so consider which version to use the same as
+   you do it for regular Clojure. You can view all version here.
 
    [[https://github.com/alexander-yakushev/neko][Neko]] is a primary library for CoA development. It initializes
    dynamic compilation and provides with various utilities for
