@@ -223,6 +223,15 @@ different lein-droid options.
 
 ** :dependencies
 
+   This options is the same like in every other =project.clj=, it
+   should contain a vector of dependency definitions. If you want to
+   include resources from certain dependency, add =:use-resources
+   true= to the definition vector, like this:
+
+   #+begin_src clojure
+[org.clojure-android/clojure "1.5.1-jb" :use-resources true]
+   #+end_src
+
    There are two main dependencies that are crucial for
    Clojure/Android development (you can get without them, but it won't
    get much fun). First is *org.clojure-android/clojure*, which is a
@@ -238,7 +247,10 @@ different lein-droid options.
 
    Other dependencies are up to you, lein-droid allows you to use any
    conventional Clojure libraries in your projects as long as they
-   don't require some JVM-specific classes (like sun.* package and the like).
+   don't require some JVM-specific classes (like sun.* package and the
+   like).
+
+   
 
 ** :java-only
 
