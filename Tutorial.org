@@ -4,7 +4,7 @@
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
-   [[https://clojars.org/lein-droid][http://hatchery.bytopia.org/clojars/lein-droid.svg]]
+   [[https://clojars.org/lein-droid][https://hatchery.bytopia.org/clojars/lein-droid.svg]]
 
    If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
 
