@@ -4,11 +4,11 @@
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
-   : [lein-droid "0.2.0-SNAPSHOT"]
+   [[https://clojars.org/lein-droid][http://hatchery.bytopia.org/clojars/lein-droid.svg]]
 
    If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
 
-   : {:user {:plugins [ [lein-droid "0.2.0-SNAPSHOT"] ]}}
+   : {:user {:plugins [ [lein-droid "whatever-the-last-version-is"] ]}}
 
    Now, the first time you try to use the =droid= task, Leiningen will
    automatically download the plugin from Clojars.
@@ -37,7 +37,7 @@
 ** Creating a new project
 
    To create a new Android project execute the following command:
-
+http://hatchery.bytopia.org/clojars/lein-droid.svg
    : lein droid new <project-name> <package-name> [optional-args]
 
    Project name is the name of the Clojure project to be created. By
