@@ -10,7 +10,9 @@
 
    If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
 
-   : {:user {:plugins [ [lein-droid "whatever-the-last-version-is"] ]}}
+#+begin_src clojure
+{:user {:plugins [ [lein-droid "whatever-the-last-version-is"] ]}}
+#+end_src
 
    Now, the first time you try to use the =droid= task, Leiningen will
    automatically download the plugin from Clojars.
@@ -25,8 +27,9 @@
    =project.clj=). For the first option put this line into the =:user=
    profile:
 
-   : :android {:sdk-path "/home/unlogic/Software/android-sdk-linux_x86"}
-
+#+begin_src clojure
+:android {:sdk-path "/home/unlogic/Software/android-sdk-linux_x86"}
+#+end_src
    For the latter variant put the same line into the project's root.
 
 *** Notice for 64-bit Linux users
@@ -39,7 +42,7 @@
 ** Creating a new project
 
    To create a new Android project execute the following command:
-http://hatchery.bytopia.org/clojars/lein-droid.svg
+
    : lein droid new <project-name> <package-name> [optional-args]
 
    Project name is the name of the Clojure project to be created. By
@@ -48,7 +51,7 @@ http://hatchery.bytopia.org/clojars/lein-droid.svg
 
    Package name is the name of the package which your application will
    belong to. Package name should have at least two levels (like 
-   `foo.bar`) and not contain any hyphens (underscores can be used 
+   =foo.bar=) and not contain any hyphens (underscores can be used 
    instead).
 
    Optional args are specified in a key-value fashion. Available
@@ -142,7 +145,9 @@ http://hatchery.bytopia.org/clojars/lein-droid.svg
 
    If all goes well you'll see a REPL prompt. Then execute:
 
-   : (in-ns 'your_application_namespace)
+   #+begin_src clojure
+   (in-ns 'your_application_namespace)
+   #+end_src
 
    Or switch to any other namespace with (ns ...) command.
 
@@ -221,7 +226,9 @@ http://hatchery.bytopia.org/clojars/lein-droid.svg
    Then go to your main project, open its project.clj and add this
    line to the =:android= map:
 
-   : :project-dependencies [ "/path/to/library/project" ]
+#+begin_src clojure
+:project-dependencies [ "/path/to/library/project" ]
+#+end_src
 
    You can specify multiple project dependencies there.
 
