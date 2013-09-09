@@ -4,9 +4,9 @@
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
-   #+begin_html
-   <p><center><a href="https://clojars.org/lein-droid"><img src="http://hatchery.bytopia.org/clojars/lein-droid.svg" align="center"></img></url></center></p>
-   #+end_html
+   #+begin_src clojure
+[lein-droid "0.2.0-beta3"]
+   #+end_src
 
    If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
 
