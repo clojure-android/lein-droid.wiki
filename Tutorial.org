@@ -4,9 +4,7 @@
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
-   #+begin_src clojure
-[lein-droid "0.2.0-beta3"]
-   #+end_src
+[[https://clojars.org/lein-droid/][https://clojars.org/lein-droid/latest-version.svg]]
 
    If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
 
