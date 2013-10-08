@@ -228,9 +228,10 @@ different lein-droid options.
    include resources from certain dependency, add =:use-resources
    true= to the definition vector, like this:
 
-   #+begin_src clojure
-[org.clojure-android/clojure "1.5.1-jb" :use-resources true]
-   #+end_src
+#+begin_src clojure
+:dependencies [[org.clojure-android/clojure "1.5.1-SNAPSHOT" :use-resources true]
+               ...]
+#+end_src
 
    There are two main dependencies that are crucial for
    Clojure/Android development (you can get a working setup without
@@ -238,14 +239,15 @@ different lein-droid options.
    *org.clojure-android/clojure*, which is a special Clojure build
    that enables dynamic compilation on Android. Apart from that there
    are no other changes, so consider which version to use the same as
-   you do it for regular Clojure. You can view all version [[https://clojars.org/org.clojure-android/clojure/versions][here]].
+   you do it for regular Clojure. Most of the time the latest version will do:
+
+[[https://clojars.org/org.clojure-android/clojure][https://clojars.org/org.clojure-android/clojure/latest-version.svg]]
 
    [[https://github.com/alexander-yakushev/neko][Neko]] is a primary library for CoA development. It initializes
    dynamic compilation and provides with various utilities for
-   creating UI and using Android API. You can get neko from Clojars as
-   well.
+   creating UI and using Android API. You can get Neko from Clojars as well:
 
-   [[https://clojars.org/neko][http://hatchery.bytopia.org/clojars/neko.svg]]
+[[https://clojars.org/neko][https://clojars.org/neko/latest-version.svg]]
 
    Other dependencies are up to you, lein-droid allows you to use any
    conventional Clojure libraries in your projects as long as they
