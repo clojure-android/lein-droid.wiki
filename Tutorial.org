@@ -4,7 +4,7 @@
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
-[[https://clojars.org/lein-droid][https://clojars.org/lein-droid/latest-version.svg]]
+   [[https://clojars.org/lein-droid][https://clojars.org/lein-droid/latest-version.svg]]
 
    If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
 
@@ -15,8 +15,14 @@
    Now, the first time you try to use the =droid= task, Leiningen will
    automatically download the plugin from Clojars.
 
-   *NB: Before you proceed, please make sure you have JDK6 installed 
-   (not JDK7). Android is not friendly with JDK7 right now.*
+   *NB: Android requires Java classes being compiled with JDK6. A
+   default =project.clj= includes a line to enforce 1.6-compatible
+   builds. To update your already created projects add this line to
+   your =project.clj=:*
+
+#+begin_src clojure
+:javac-options ["-target" "1.6" "-source" "1.6" "-Xlint:-options"]
+#+end_src
 
 ** Setting the path to Android SDK
 
