@@ -15,10 +15,10 @@
    Now, the first time you try to use the =droid= task, Leiningen will
    automatically download the plugin from Clojars.
 
-   *NB: Android requires Java classes being compiled with JDK6. A
-   default =project.clj= includes a line to enforce 1.6-compatible
-   builds. To update your already created projects add this line to
-   your =project.clj=:*
+   *NB: Android requires Java classes being compiled with JDK6. A*
+   *default =project.clj= includes a line to enforce 1.6-compatible*
+   *builds. To update your already created projects add this line to*
+   *your =project.clj=:*
 
 #+begin_src clojure
 :javac-options ["-target" "1.6" "-source" "1.6" "-Xlint:-options"]
