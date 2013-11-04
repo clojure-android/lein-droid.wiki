@@ -46,7 +46,7 @@ different lein-droid options.
     With this option you can pass additional arguments to *dx*
     executable. We usually use it to give more memory to dx and force
     use of multiple cores when building large projects like this:
-    =["-JXmx4096M", "--num-threads=2"]=.
+    =["-JXmx4096M" "--num-threads=2"]=.
 
 *** :enable-dynamic-compilation
 
