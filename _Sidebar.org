@@ -25,6 +25,7 @@
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#external-classes-paths][:external-classes-paths]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#external-res-paths][:external-res-paths]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#force-dex-optimize][:force-dex-optimize]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#ignore-log-priority][:ignore-log-priority]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#key-alias][:key-alias]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keypass][:keypass]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keystore-path][:keystore-path]]
@@ -44,4 +45,4 @@
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dependencies][:dependencies]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#java-only][:java-only]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#profiles][:profiles]]
-- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#warn-on-reflection][:warn-on-reflection]]
+- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#global-vars-warn-on-reflection-true][:warn-on-reflection]]
