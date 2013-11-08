@@ -1,6 +1,6 @@
 ** Installation
 
-   Currently *lein-droid* works only with Leiningen 2.0. To install
+   You can use *lein-droid* with Leiningen 2. To install
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
@@ -14,6 +14,10 @@
 
    Now, the first time you try to use the =droid= task, Leiningen will
    automatically download the plugin from Clojars.
+
+   *NB: Neko has a minimal SDK version requirement of 15. This means*
+   *that you need a device with Android 4.0 "Ice Cream Sandwich" or higher to use*
+   *Neko and lein-droid.*
 
    *NB: Android requires Java classes being compiled with JDK6. A*
    *default =project.clj= includes a line to enforce 1.6-compatible*
