@@ -81,8 +81,8 @@ different lein-droid options.
     for example, to elide all =neko.log/d= calls from the release
     build in compile time.
 
-    Available priorities: =verbose=, =debug=, =info=, =warning=,
-    =error=.
+    Available priorities: =:verbose=, =:debug=, =:info=, =:warning=,
+    =:error=.
 
 *** :key-alias
 
