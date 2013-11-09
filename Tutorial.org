@@ -279,3 +279,34 @@
    execute this command, then perform some lein-droid tasks while
    Logcat continues logging. This is also useful to discover problems
    related to app installation onto a device.
+
+*** Can't connect to the remote REPL
+
+    First, make sure that nREPL server starts on the device. You can
+    see this in Logcat as the application loads. You have to see the
+    following line (port can be different if you changed it in
+    =project.clj=:
+
+    : I/neko.init( 1234 ): Nrepl started at port 9999
+
+    If you can't see this, than probably =neko.init/init= was not
+    called. This only happens if you don't use neither the default
+    SplashActivity, nor =defactivity= to create your activities. In
+    this case just call [[https://github.com/alexander-yakushev/neko/wiki/Namespaces#nekoinit][neko.init/init]] manually.
+
+    If nREPL starts, then check if the device port is forwarded to
+    your machine. Execute =lein droid forward-port= (=droid doall=
+    metatask does this as well) and view the list of listened ports.
+    On GNU/Linux you can do:
+
+    : netstat -plnt
+
+    You are looking for a process that listens on the port specified
+    as your =[[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-local-port][:repl-local-port]]= (or 9999 by default).
+
+    You can also ensure that your application has Internet permissions
+    (required for REPL to work). Lein-droid adds this permission to
+    the debug build itself, but if everything else fails you can try
+    to add this line to your permission list in AndroidManifest.xml:
+
+    : <uses-permission android:name="android.permission.INTERNET" />
