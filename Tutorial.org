@@ -24,14 +24,16 @@
    Due to Android's slow transition to JDK7, it is somewhat tricky to
    setup the SDK properly. Prior to version 19, Android build tools
    didn't support JDK7 at all. If you want to use *lein-droid* with
-   Android SDK/Build tools <19, please either use JDK6 or add this
-   line to your =project.clj=:
+   Android SDK/Build tools <19, make sure you use =neko
+   3.0.0-preview4= or earlier, and either JDK6 or add this line to your
+   =project.clj=:
 
 #+begin_src clojure
 :javac-options ["-target" "1.6" "-source" "1.6" "-Xlint:-options"]
 #+end_src
 
-   If you are using the latest version 19, you _must_ use JDK7.
+   If you are using the latest version 19, you _must_ use JDK7 and
+   =neko 3.0.0= or higher.
 
    You can specify the path to the SDK either globally in the
    =profiles.clj= file or on the per-project basis (in the
