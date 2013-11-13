@@ -251,11 +251,11 @@
 
 ** REPL clients
 
-   Since *Neko* uses [[https://github.com/clojure/tools.nrepl][nREPL]] to as a backend, so you can connect to the
-   remote REPL using your favorite editor with the nREPL plugin. You
-   will have to initiate the connection, provide =localhost= as host
-   and the local port specified in =project.clj= (9999 by default).
-   Here are a couple plugins that will allow you to do that:
+   Since *Neko* uses [[https://github.com/clojure/tools.nrepl][nREPL]] as REPL backend, so you can connect to it
+   using your favorite editor with the nREPL plugin. You will have to
+   initiate the connection, provide =localhost= as host and the local
+   port specified in =project.clj= (9999 by default). Here are a
+   couple plugins that will allow you to do that:
 
    - Emacs - [[https://github.com/clojure-emacs/cider][cider]] (formerly nrepl.el). Use =M-x cider=, provide
      =127.0.0.1= as host and the proper port (9999 by default).
