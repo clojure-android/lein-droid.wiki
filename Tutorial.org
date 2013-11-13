@@ -61,8 +61,8 @@
    specify a custom application name in the optional args.
 
    Package name is the name of the package which your application will
-   belong to. Package name should have at least two levels (like 
-   =foo.bar=) and not contain any hyphens (underscores can be used 
+   belong to. Package name should have at least two levels (like
+   =foo.bar=) and not contain any hyphens (underscores can be used
    instead).
 
    Optional args are specified in a key-value fashion. Available
@@ -247,6 +247,20 @@
    tasks in your project all the dependency projects will be
    automatically compiled, and their resources will be included into
    your application.
+
+
+** REPL clients
+
+   Since *Neko* uses [[https://github.com/clojure/tools.nrepl][nREPL]] to as a backend, so you can connect to the
+   remote REPL using your favorite editor with the nREPL plugin. You
+   will have to initiate the connection, provide =localhost= as host
+   and the local port specified in =project.clj= (9999 by default).
+   Here are a couple plugins that will allow you to do that:
+
+   - Emacs - [[https://github.com/clojure-emacs/cider][cider]] (formerly nrepl.el). Use =M-x cider=, provide
+     =127.0.0.1= as host and the proper port (9999 by default).
+   - Vim - [[https://github.com/tpope/vim-fireplace][fireplace.vim]]
+   - Eclipse - [[https://code.google.com/p/counterclockwise/][Counterclockwise]]
 
 ** Compatibility
 

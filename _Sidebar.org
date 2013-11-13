@@ -11,6 +11,7 @@
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#releasing][Releasing]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#choosing-the-device][Choosing the device]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#libraries-and-source-dependencies][Libraries and source dependencies]]
+- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#repl-clients][REPL clients]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#compatibility][Compatibility]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#troubleshooting][Troubleshooting]]
 
