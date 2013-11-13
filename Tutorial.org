@@ -216,7 +216,7 @@
    *NOTE:* subtasks don't share any information between them, so if
    you have two devices and you run =lein droid install, droid run,
    droid forward-port= you will be prompted to choose the device
-   **three times**. To avoid this you can either specify the flag for
+   _three times_. To avoid this you can either specify the flag for
    each subtask or use the =lein droid deploy= meta-task which
    executes all above-mentioned tasks and asks for device only once.
    =release= subtask also accepts arguments to adb at the end of the
