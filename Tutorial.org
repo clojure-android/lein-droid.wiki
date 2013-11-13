@@ -24,7 +24,7 @@
    Due to Android's slow transition to JDK7, it is somewhat tricky to
    setup the SDK properly. Prior to version 19, Android build tools
    didn't support JDK7 at all. If you want to use *lein-droid* with
-   Android SDK/Build tools >19, please either use JDK6 or add this
+   Android SDK/Build tools <19, please either use JDK6 or add this
    line to your =project.clj=:
 
 #+begin_src clojure
