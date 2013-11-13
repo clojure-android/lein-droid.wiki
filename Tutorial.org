@@ -251,8 +251,8 @@
 
 ** REPL clients
 
-   Since *Neko* uses [[https://github.com/clojure/tools.nrepl][nREPL]] as REPL backend, so you can connect to it
-   using your favorite editor with the nREPL plugin. You will have to
+   *Neko* uses [[https://github.com/clojure/tools.nrepl][nREPL]] as REPL backend, so you can connect to it using
+   your favorite editor with the nREPL plugin. You will have to
    initiate the connection, provide =localhost= as host and the [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-local-port][local
    port]] specified in =project.clj= (9999 by default). Here are some
    editor plugins that will allow you to do that:
@@ -300,15 +300,14 @@
 
     First, make sure that nREPL server starts on the device. You can
     see this in Logcat as the application loads. You have to see the
-    following line (port can be different if you changed it in
-    =project.clj=):
+    following line:
 
     : I/neko.init( 1234 ): Nrepl started at port 9999
 
     If you can't see this, then probably =neko.init/init= was not
-    called. This only happens if you neither don't use the default
-    =SplashActivity.java=, nor =defactivity= to create your activities. In
-    this case just call [[https://github.com/alexander-yakushev/neko/wiki/Namespaces#nekoinit][neko.init/init]] manually.
+    called. This only happens if you neither use the default
+    =SplashActivity.java=, nor =defactivity= to create your
+    activities. In this case just call [[https://github.com/alexander-yakushev/neko/wiki/Namespaces#nekoinit][neko.init/init]] manually.
 
     If nREPL starts, then check if the device port is forwarded to
     your machine. Execute =lein droid forward-port= (=droid doall=
@@ -322,7 +321,10 @@
 
     You can also ensure that your application has Internet permissions
     (required for REPL to work). Lein-droid adds this permission to
-    the debug build itself, but if everything else fails you can try
-    to add this line to your permission list in =AndroidManifest.xml=:
+    the debug build automatically, but if everything else fails you
+    can try to add this line to your permission list in
+    =AndroidManifest.xml=:
 
-    : <uses-permission android:name="android.permission.INTERNET" />
+#+BEGIN_SRC xml
+<uses-permission android:name="android.permission.INTERNET" />
+#+END_SRC
