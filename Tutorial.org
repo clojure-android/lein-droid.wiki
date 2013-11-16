@@ -165,7 +165,7 @@
    Or switch to any other namespace with (ns ...) command.
 
    You can execute first three subtasks (=install=, =run=,
-   =forward-port=) buy running =lein droid deploy=.
+   =forward-port=) by running =lein droid deploy=.
 
    That's all, now you are able to execute Clojure code in a REPL on
    the Android device!
