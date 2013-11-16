@@ -280,7 +280,7 @@
 
 ** Troubleshooting
 
-   If something strange goes on, try to execute the command with the
+   If anything strange goes on during the build, try to execute the command with the
    DEBUG environment variable set to 1. For example, on *NIX machine:
 
    : DEBUG=1 lein droid apk
