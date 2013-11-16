@@ -196,8 +196,8 @@
    The last parameter /validity/ specifies in days for how long should
    the key be valid. In the example we set it to be 100 years.
 
-   After you execute the command you will be asked a few more
-   questions, and after the keystore will be generated.
+   After you execute the command you will be asked few more
+   questions, and then a keystore will be generated.
 
 ** Choosing the device
 
@@ -206,7 +206,7 @@
    will run against it. If there are multiple devices attached you
    will be prompted to choose the correct device from the list.
 
-   You can save some time (that is spent by lein-droid for running
+   You can save some time (that is spent by lein-droid running
    =adb devices=) by providing the special flags to the task. For
    example if there is only one physical device connected you can call
    the tasks in this way: =lein droid install -d= or for the only
