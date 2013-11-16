@@ -128,8 +128,8 @@
 
    : lein droid apk
 
-   It will crunch the resource, package them, create an APK file, sign
-   it (with the debug or a real key - depends on the profile you use)
+   It will crunch the resources, package them, create an APK file, sign
+   it (with either debug or real key - depends on the profile you use)
    and zipaligns it. The result file will be called
    *ApplicationName-debug.apk* (for the debug build) or
    *ApplicationName.apk* (for the release build).
