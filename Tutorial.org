@@ -309,7 +309,7 @@
     If you can't see this, then probably =neko.init/init= was not
     called. This only happens if you neither use the default
     =SplashActivity.java=, nor =defactivity= to create your
-    activities. In this case just call [[https://github.com/alexander-yakushev/neko/wiki/Namespaces#nekoinit][neko.init/init]] manually.
+    activities. In this case you have to call [[https://github.com/alexander-yakushev/neko/wiki/Namespaces#nekoinit][neko.init/init]] manually.
 
     If nREPL starts, then check if the device port is forwarded to
     your machine. Execute =lein droid forward-port= (=droid doall=
