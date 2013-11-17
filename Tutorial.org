@@ -40,9 +40,8 @@
    =project.clj=). Either way, you should put =:sdk-path= value into =:android= map:
 
    #+begin_src clojure
-:android {:sdk-path "/home/unlogic/Software/android-sdk-linux_x86"}
+:android {:sdk-path "/path/to/android-sdk-linux_x86"}
    #+end_src
-   For the latter variant put the same line into the project's root.
 
 *** Notice for 64-bit Linux users
 
@@ -57,12 +56,12 @@
 
    : lein droid new <project-name> <package-name> [optional-args]
 
-   Project name is the name of the Clojure project to be created. By
+   =project-name= is the name of the new Clojure project. By
    default it also acts as an Android application name but you can
-   specify a custom application name in the optional args.
+   specify a custom application name in the optional arguments.
 
-   Package name is the name of the package which your application will
-   belong to. Package name should have at least two levels (like
+   =package-name= represents an Android package name by which all applications are distinguished.
+   Package name should have at least two levels (like
    =foo.bar=) and not contain any hyphens (underscores can be used
    instead).
 
