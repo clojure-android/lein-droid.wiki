@@ -78,9 +78,8 @@
 
 ** Initial configuration
 
-   When a new project is created, =project.clj= is created
-   automatically almost ready to be used. The only thing you have to
-   change is to specify the path to your Android SDK.
+   When a new project is created, =project.clj= is generated almost ready to be used. The only thing you have to
+   change is to specify the path to your Android SDK (if you haven't already done it in =profiles.clj=).
 
    You will also eventually have to set the path to private keystore
    and key alias under the =:release= profile. It is needed to sign
