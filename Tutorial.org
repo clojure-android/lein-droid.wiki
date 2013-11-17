@@ -35,10 +35,9 @@
    If you are using the latest version 19, you _must_ use JDK7 and
    =neko 3.0.0= or higher.
 
-   You can specify the path to the SDK either globally in the
-   =profiles.clj= file or on the per-project basis (in the
-   =project.clj=). For the first option put this line into the =:user=
-   profile:
+   You can specify the path to the SDK either globally in
+   =profiles.clj= or on the per-project basis (in
+   =project.clj=). Either way, you should put =:sdk-path= value into =:android= map:
 
    #+begin_src clojure
 :android {:sdk-path "/home/unlogic/Software/android-sdk-linux_x86"}
