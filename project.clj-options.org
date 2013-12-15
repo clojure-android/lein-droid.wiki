@@ -168,18 +168,19 @@ different lein-droid options.
     file. This way you won't have to copy it into every project, and
     it also make your project contain less environment-specific parts.
 
+*** :sigalg
+
+    If your release keystore uses signing algorithm different from
+    the default =SHA1withRSA=, you can specify it using this
+    parameter. For example, if your keystore was generated using DSA,
+    you should set this parameter to =SHA1withDSA=.
+
 *** :start-nrepl-server
 
     Same as =:enable-dynamic-compilation=, set this option to true if
     you want to start nREPL server even in release builds of your
     application. If so, don't forget to include nrepl dependency in
-    =:release= profile.*** :storepass
-
-    This options can contain a password to your private keystore. It
-    is not advised to use this option.
-
-    If not set, you will be asked for the password during release
-    build which is a more secure method.
+    =:release= profile.
 
 *** :storepass
 
