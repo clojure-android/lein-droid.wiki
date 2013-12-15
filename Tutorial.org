@@ -43,6 +43,8 @@
 :android {:sdk-path "/path/to/android-sdk-linux_x86"}
    #+end_src
 
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#sdk-path][:sdk-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#target-version][:target-version]].
+
 *** Notice for 64-bit Linux users
 
     You might have problems with running Android SDK on a 64-bit
@@ -119,6 +121,10 @@
    *NOTE:* You can run the commands separately by executing =lein
    droid code-gen=, =lein droid compile= and =lein droid create-dex=.
 
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#aot][:aot]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#aot-exclude-ns][:aot-exclude-ns]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dex-opts][:dex-opts]],
+   [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#external-classes-paths][:external-classes-paths]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#force-dex-optimize][:force-dex-optimize]],
+   [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#native-libraries-paths][:native-libraries-paths]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#support-libraries][:support-libraries]].
+
 ** Packaging
 
    To create an APK file of your application run this command:
@@ -167,6 +173,8 @@
    That's all, now you are able to execute Clojure code in a REPL on
    the Android device!
 
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-device-port][:repl-device-port]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-local-port][:repl-local-port]].
+
 ** Releasing
 
    In order to make a release version of your application execute the following command:
@@ -196,7 +204,7 @@
    After you execute the command you will be asked few more
    questions, and then a keystore will be generated.
 
-   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keystore-path][:keystore-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#key-alias][:key-alias]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#sigalg][:sigalg]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#storepass][:storepass]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keypass][=:keypass]]=.
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keystore-path][:keystore-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#key-alias][:key-alias]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#sigalg][:sigalg]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#storepass][:storepass]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keypass][:keypass]].
 
 ** Choosing the device
 
@@ -227,13 +235,19 @@
 
 ** Libraries and source dependencies
 
-   lein-droid can handle source (project) dependencies as well. First
+   You can use specify common Java dependencies the same way you do in
+   Clojure/JVM projects, by adding them to =:dependencies= vector.
+   Although Android dependencies (that contain resources) cannot be
+   used in such a manner (current Android toolchain limitation), but
+   you can use source (project) dependencies with lein-droid. First
    you need to go to the dependency directory and initialize a project
    by running:
 
    : lein init
 
-   This will create =project.clj= file with a library flag.
+   This will create =project.clj= file with a library flag. You may
+   also want to specify [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#java-only][:java-only]] flag as =true= for Java libraries,
+   and remove extra Clojure dependencies from there.
 
    Then go to your main project, open its project.clj and add this
    line to the =:android= map:
@@ -248,7 +262,6 @@
    tasks in your project all the dependency projects will be
    automatically compiled, and their resources will be included into
    your application.
-
 
 ** REPL clients
 
