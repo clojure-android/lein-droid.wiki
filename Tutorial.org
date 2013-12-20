@@ -196,7 +196,7 @@
 
    To create a personal keystore execute this:
 
-   : keytool -genkey -keystore "/path/to/keystore/file" -alias "the_alias_for_you_key" -validity 36500
+   : keytool -genkeypair -keyalg RSA -keystore "/path/to/keystore/file" -alias "the_alias_for_you_key" -validity 36500
 
    The last parameter /validity/ specifies in days for how long should
    the key be valid. In the example we set it to be 100 years.
