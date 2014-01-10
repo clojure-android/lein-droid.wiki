@@ -76,7 +76,7 @@
 
    For example:
 
-   : lein droid new clojuroid org.stuff.clojuroid :activity MyActivity :target-sdk 17 :app-name ClojureMeetsAndroid
+   : lein droid new clojuroid org.stuff.clojuroid :activity MyActivity :target-sdk 15 :app-name ClojureMeetsAndroid
 
 ** Initial configuration
 
