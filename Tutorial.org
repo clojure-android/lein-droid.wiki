@@ -1,6 +1,7 @@
 ** Installation
 
-   Lein-droid is a plugin for [[http://leiningen.org/][Leiningen]], so first you should make sure it is installed. Make sure your Leiningen version is 2.3 or higher. To install
+   Lein-droid is a plugin for [[http://leiningen.org/][Leiningen]], so first you should 
+   make sure you have Leiningen 2.3 or higher installed. To install
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
 
