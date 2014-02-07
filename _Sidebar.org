@@ -45,6 +45,7 @@
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#target-version][:target-version]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#use-google-api][:use-google-api]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dependencies][:dependencies]]
+- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-global-vars][:global-vars]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-warn-on-reflection][:*warn-on-reflection*]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#java-only][:java-only]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#profiles][:profiles]]
-- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#global-vars-warn-on-reflection-true][:warn-on-reflection]]
