@@ -265,12 +265,12 @@ different lein-droid options.
    don't require any JVM-specific classes (like sun.* package and the
    like).
 
-** :global-vars {~*warn-on-reflection*~ true}
+** ~:global-vars {*warn-on-reflection* true}~
 
    This option is highly recommended to be enabled, since reflection
    on Android is much slower than on JVM, and most initial performance
    problems with Clojure/Android development come from unnoticed
-   reflection cases. If warning are turned on, you will see them
+   reflection cases. If `*warn-on-reflection*` is true, you will see them
    during project compilation stage.
 
 ** :java-only
