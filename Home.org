@@ -3,3 +3,5 @@ Welcome to the lein-droid wiki!
 [[https://github.com/clojure-android/lein-droid/wiki/Tutorial][Tutorial]]
 
 [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options][project.clj options]]
+
+[[https://github.com/clojure-android/lein-droid/wiki/Specifics-of-release-version][Specifics of release version]]
