@@ -53,7 +53,7 @@ release.
    default, reflection warnings are enabled when you compile your
    application, so keep your look at the terminal while the app is
    being compiled. For all cases of reflection that you will be
-   notified about, add necessary [[http://clojure.org/java_interop#Java%2520Interop-Type%2520Hints][type hints]] to prevent reflection
+   notified about, add necessary [[http://clojure.org/java_interop#Java Interop-Type Hints][type hints]] to prevent reflection
    being invoked.
 
    See also: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-warn-on-reflection][:*warn-on-reflection*]]
