@@ -44,7 +44,7 @@
 :android {:sdk-path "/path/to/android-sdk-linux_x86"}
    #+end_src
 
-   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#sdk-path][:sdk-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#target-version][:target-version]].
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sdk-path][:sdk-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-target-version][:target-version]].
 
 *** Notice for 64-bit Linux users
 
@@ -122,9 +122,9 @@
    *NOTE:* You can run the commands separately by executing =lein
    droid code-gen=, =lein droid compile= and =lein droid create-dex=.
 
-   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#aot][:aot]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#aot-exclude-ns][:aot-exclude-ns]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#dex-opts][:dex-opts]],
-   [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#external-classes-paths][:external-classes-paths]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#force-dex-optimize][:force-dex-optimize]],
-   [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#native-libraries-paths][:native-libraries-paths]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#support-libraries][:support-libraries]].
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-aot][:aot]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-aot-exclude-ns][:aot-exclude-ns]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-dex-opts][:dex-opts]],
+   [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-external-classes-paths][:external-classes-paths]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-force-dex-optimize][:force-dex-optimize]],
+   [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-native-libraries-paths][:native-libraries-paths]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-support-libraries][:support-libraries]].
 
 ** Packaging
 
@@ -174,7 +174,7 @@
    That's all, now you are able to execute Clojure code in a REPL on
    the Android device!
 
-   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-device-port][:repl-device-port]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-local-port][:repl-local-port]].
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-device-port][:repl-device-port]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-local-port][:repl-local-port]].
 
 ** Releasing
 
@@ -205,7 +205,7 @@
    After you execute the command you will be asked few more
    questions, and then a keystore will be generated.
 
-   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keystore-path][:keystore-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#key-alias][:key-alias]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#sigalg][:sigalg]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#storepass][:storepass]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#keypass][:keypass]].
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keystore-path][:keystore-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-key-alias][:key-alias]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sigalg][:sigalg]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-storepass][:storepass]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keypass][:keypass]].
 
 ** Choosing the device
 
@@ -247,7 +247,7 @@
    : lein init
 
    This will create =project.clj= file with a library flag. You may
-   also want to specify [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#java-only][:java-only]] flag as =true= for Java libraries,
+   also want to specify [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-java-only][:java-only]] flag as =true= for Java libraries,
    and remove extra Clojure dependencies from there.
 
    Then go to your main project, open its project.clj and add this
@@ -268,7 +268,7 @@
 
    *Neko* uses [[https://github.com/clojure/tools.nrepl][nREPL]] as REPL backend, so you can connect to it using
    your favorite editor with the nREPL plugin. You will have to
-   initiate the connection, provide =localhost= as host and the [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-local-port][local
+   initiate the connection, provide =localhost= as host and the [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-local-port][local
    port]] specified in =project.clj= (9999 by default). Here are some
    editor plugins that will allow you to do that:
 
@@ -322,7 +322,7 @@
     If you can't see this, then probably =neko.init/init= was not
     called. This only happens if you neither use the default
     =SplashActivity.java=, nor =defactivity= to create your
-    activities. In this case you have to call [[https://github.com/alexander-yakushev/neko/wiki/Namespaces#nekoinit][neko.init/init]] manually.
+    activities. In this case you have to call [[https://github.com/clojure-android/neko/wiki/Namespaces#wiki-nekoinit][neko.init/init]] manually.
 
     If nREPL starts, then check if the device port is forwarded to
     your machine. Execute =lein droid forward-port= (=droid doall=
@@ -332,7 +332,7 @@
     : netstat -plnt
 
     You are looking for a process that listens on the port specified
-    as your [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#repl-local-port][:repl-local-port]] (or 9999 by default).
+    as your [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-local-port][:repl-local-port]] (or 9999 by default).
 
     You can also ensure that your application has Internet permissions
     (required for REPL to work). Lein-droid adds this permission to
