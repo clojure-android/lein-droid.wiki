@@ -44,6 +44,8 @@ release.
    line when doing a release build, it will just be ignored, and will
    work again when you make another debug build.
 
+   See also: [[https://github.com/clojure-android/neko/wiki/Namespaces#wiki-defining-an-activity][Defining an activity]]
+
 ** Reflection warnings
 
    Reflection in Clojure-Android applications is one of the main
@@ -53,3 +55,5 @@ release.
    being compiled. For all cases of reflection that you will be
    notified about, add necessary [[http://clojure.org/java_interop#Java%2520Interop-Type%2520Hints][type hints]] to prevent reflection
    being invoked.
+
+   See also: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-warn-on-reflection][:*warn-on-reflection*]]
