@@ -49,3 +49,9 @@
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-warn-on-reflection][:*warn-on-reflection*]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#java-only][:java-only]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#profiles][:profiles]]
+
+*Specifics of release version*
+
+- [[https://github.com/clojure-android/lein-droid/wiki/Specifics-of-release-version#wiki-unused-dependencies][Unused dependencies]]
+- [[https://github.com/clojure-android/lein-droid/wiki/Specifics-of-release-version#wiki-def-parameter-in-defactivity][:def parameter in defactivity]]
+- [[https://github.com/clojure-android/lein-droid/wiki/Specifics-of-release-version#wiki-reflection-warnings][Reflection warnings]]
