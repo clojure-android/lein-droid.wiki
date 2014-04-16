@@ -17,6 +17,7 @@
 
 *project.clj options*
 
+- [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-android][Profiles]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-android][:android]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-aot][:aot]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-aot-exclude-ns][:aot-exclude-ns]]
