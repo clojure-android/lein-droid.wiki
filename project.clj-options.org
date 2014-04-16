@@ -11,7 +11,7 @@ different lein-droid options.
 ** Profiles
 
    A default =project.clj= file in a Clojure-Android project contains
-   two profiles: =:dev= and =:release=. This two profiles contain
+   two profiles: =:dev= and =:release=. These two profiles contain
    options specific to the debug and release builds respectively. For
    example, =:dev= profile contains nREPL dependency which release
    build usually doesn't need.
