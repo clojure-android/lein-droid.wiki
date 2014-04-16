@@ -8,8 +8,6 @@ the time you won't have to change lein-droid related attributes much.
 You can also explore a [[https://github.com/clojure-android/lein-droid/blob/master/sample/project.clj][sample file]] which contains example uses of
 different lein-droid options.
 
-** Profiles
-
 ** :android
 
    This is where main and most relevant configuration options are.
