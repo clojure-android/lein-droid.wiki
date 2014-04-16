@@ -10,26 +10,6 @@ different lein-droid options.
 
 ** Profiles
 
-   A default =project.clj= file in a Clojure-Android project contains
-   two profiles: =:dev= and =:release=. These two profiles contain
-   options specific to the debug and release builds respectively. For
-   example, =:dev= profile contains nREPL dependency which release
-   build usually doesn't need.
-
-   For specifying system-wide attributes Leiningen uses
-   =$HOME/.lein/profiles.clj= file and its =:user= profile. It works
-   for Clojure-Android projects as well, except for three attributes:
-   =:dependencies=, =:repl-options= and =:injections=. On many
-   configurations they include dependencies and hooks that are
-   incompatible with Clojure-Android, so they are just ignored by
-   lein-droid.
-
-   If you still want to customize these attributes system-wide for
-   Clj-And projects you can put them into =:android-dev= and
-   =android-release= profiles in =profiles.clj=. You can also use
-   these two profiles for other specific options that you want to be
-   applied system-wide.
-
 ** :android
 
    This is where main and most relevant configuration options are.
@@ -311,15 +291,33 @@ different lein-droid options.
 
 ** :profiles
 
+   A default =project.clj= file in a Clojure-Android project contains
+   two profiles: =:dev= and =:release=. These two profiles contain
+   options specific to the debug and release builds respectively. For
+   example, =:dev= profile contains nREPL dependency which release
+   build usually doesn't need.
+
    There are two main profiles by default there: =:dev= and
-   =:release=. As names suggest, the first is a profile you wanna use
+   =:release=. As names suggest, the first is a profile you will use
    while developing your application. It has *nrepl* dependency which
    gives you a remote REPL to connect to. The second profile is
    intended to be used to build the releases of your application that
-   will be published in any way.
+   will be published later.
 
-   Of course, you can create your custom profiles, but mind that
-   lein-droid relies on these two, so it's a bad idea to remove them.
-   The [[https://github.com/clojure-android/lein-droid/wiki/Tutorial][lein-droid tutorial]] explains how to easily use these two
-   profiles.
+   Of course, you can create your custom profiles, but keep in mind
+   that lein-droid relies on these two, so it's a bad idea to remove
+   them.
 
+   For specifying system-wide attributes Leiningen uses
+   =$HOME/.lein/profiles.clj= file and its =:user= profile. It works
+   for Clojure-Android projects as well, except for three attributes:
+   =:dependencies=, =:repl-options= and =:injections=. On many
+   configurations they include dependencies and hooks that are
+   incompatible with Clojure-Android, so they are just ignored by
+   lein-droid.
+
+   If you still want to customize these attributes system-wide for
+   Clj-And projects you can put them into =:android-dev= and
+   =android-release= profiles in =profiles.clj=. You can also use
+   these two profiles for other build-specific options that you want
+   to be applied system-wide.
