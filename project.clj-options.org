@@ -63,6 +63,12 @@ different lein-droid options.
     The path to the directory which contains assets for your
     application. By default its value is ="./assets"=.
 
+*** :build-tools-version
+
+    By default lein-droid uses the latest version of Android Build
+    Tools from =android-sdk-dir/build-tools/=. Use this option to
+    force a different version to be used.
+
 *** :dex-opts
 
     With this option you can pass additional arguments to *dx*

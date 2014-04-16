@@ -22,6 +22,7 @@
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-aot][:aot]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-aot-exclude-ns][:aot-exclude-ns]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-assets-path][:assets-path]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#build-tools-version][:build-tools-version]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-dex-opts][:dex-opts]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-enable-dynamic-compilation][:enable-dynamic-compilation]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-external-classes-paths][:external-classes-paths]]
