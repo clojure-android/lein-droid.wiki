@@ -25,7 +25,7 @@ release.
    bound to this var. Then the activity instance can be used through
    this var from REPL to call any functions that require context.
 
-   Although this approach leads to memory leaks. While the activity
+   However, this approach leads to memory leaks. While the activity
    instance is bound to some global var, it cannot be garbage
    collected. There are also possible troubles associated with having
    multiple instances of a single Activity class. To prevent this
