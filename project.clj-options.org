@@ -133,7 +133,12 @@ different lein-droid options.
 
     This option should be set to true if you are developing a
     Clojure/Android library that relies on Android SDK to be compiled
-    and built..
+    and built.
+
+*** :manifest-options
+
+    Contains a map that will be passed to Clostache when rendering
+    [[https://github.com/clojure-android/lein-droid/blob/master/sample/AndroidManifest.template.xml][AndroidManifest.xml template]] file.
 
 *** :manifest-template-path
 
@@ -152,6 +157,13 @@ different lein-droid options.
     Dependency projects are used for libraries which contain resources
     you want to use in your application, e.g. ActionBarSherlock
     library.
+
+*** :rename-manifest-package
+
+    This option changes the application package name defined in manifest to the
+    given string. Inside the application package stays the same. This allows to
+    install several versions of the same application onto the device (for
+    instance, have debug and release version simultaneously).
 
 *** :repl-device-port
 
