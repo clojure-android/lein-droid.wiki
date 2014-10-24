@@ -15,6 +15,16 @@
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-compatibility][Compatibility]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-troubleshooting][Troubleshooting]]
 
+*Profiles*
+
+- [[https://github.com/clojure-android/lein-droid/wiki/Profiles#omitting-default-profiles][Omitting default profiles]]
+- [[https://github.com/clojure-android/lein-droid/wiki/Profiles#lein-droids-proposed-profiles][Lein-droid’s proposed profiles]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#dev][:dev]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#release][:release]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-user][:android-user]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]]
+- [[https://github.com/clojure-android/lein-droid/wiki/Profiles#using-the-profiles][Using the profiles]]
+
 *project.clj options*
 
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-android][:android]]
@@ -50,9 +60,3 @@
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-warn-on-reflection][:*warn-on-reflection*]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-java-only][:java-only]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-profiles][:profiles]]
-
-*Specifics of release version*
-
-- [[https://github.com/clojure-android/lein-droid/wiki/Specifics-of-release-version#wiki-unused-dependencies][Unused dependencies]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Specifics-of-release-version#wiki-def-parameter-in-defactivity][:def parameter in defactivity]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Specifics-of-release-version#wiki-reflection-warnings][Reflection warnings]]
