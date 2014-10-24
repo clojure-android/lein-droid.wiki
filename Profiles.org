@@ -4,12 +4,12 @@ project map.
 
 ** Omitting default profiles
 
-   Since version =0.3.x= it is discouraged to apply =:base= and =:user=
-   profiles to your Android project. The primary reason for this is because
-   =user= profile usually contains plenty of tooling dependencies that
-   wouldln't, at best, work on Android, and at worst would crash your
-   application. To avoid this you put the following line into the =:profiles=
-   map (see [[https://github.com/clojure-android/lein-droid/blob/master/sample/project.clj][sample project.clj]]):
+   Since version =0.3.x= it is discouraged to apply =:base= and =:user= profiles
+   to your Android project. The primary reason for this is because =:user=
+   profile usually contains plenty of tooling dependencies that, at best,
+   wouldn't work on Android, and at worst would crash your application. To avoid
+   this put the following line into the =:profiles= map (see [[https://github.com/clojure-android/lein-droid/blob/master/sample/project.clj][sample
+   project.clj]]):
 
 #+BEGIN_SRC clojure
 :default [:dev]
@@ -21,31 +21,31 @@ project map.
 ** Lein-droid's proposed profiles
 
    You are free to devise any hierarchy of profiles that suits your project.
-   Since 0.3.x lein-droid doesn't explicitly tamper with your profiles and
+   Since 0.3.x lein-droid doesn't explicitly tamper with project's profiles and
    completely relies on Leiningen's already powerful profile capabilities.
-   Nevertheless, both the sample project and the template offer a simple
-   profile hierarchy to get started.
+   Nevertheless, both the sample project and the template offer a simple profile
+   hierarchy to get you started.
 
 *** :dev
 
-    Like in any Leiningen project, =:dev= is a default profile that is used when
-    the application is developed. This profile contains development dependencies
-    (like nREPL) and compiles all namespaces on the classpath (including the
-    ones that are not used).
+    Like in any Leiningen project, =:dev= is a default profile that is used
+    while the application is developed. This profile contains development
+    dependencies (like nREPL) and compiles all namespaces on the classpath
+    (including the ones that are not used).
 
 *** :release
 
     Profile to be used when building the final version of the application.
     =:release= doesn't include extra dependencies, compiles only what's
-    necessary, uses a separate keystore for signing your application ([[http://developer.android.com/tools/publishing/app-signing.html][read
+    necessary and uses a separate keystore for signing your application ([[http://developer.android.com/tools/publishing/app-signing.html][read
     more]]).
 
 *** :android-user
 
     This profile acts as a substitution for =:user= profile which we don't use.
-    You can put it into your =profiles.clj= and define there options that you
-    would like to use across all =:dev= profiles of your Clojure/Android
-    projects. For example, if you use CIDER it can look like this:
+    You can define it in =profiles.clj= and put in there options that you would
+    like to use across all =:dev= profiles of your Clojure/Android projects. For
+    example, if you use CIDER it can look like this:
 
 #+BEGIN_SRC clojure
 :android-user {:dependencies [[cider/cider-nrepl "0.8.0-SNAPSHOT"]]
@@ -60,9 +60,9 @@ project map.
 
 *** :android-common
 
-    Same as =:android-user=, this is a system-wide profile that contains global
-    settings common for both =:dev= and =:release= profiles. For instance, it
-    can contain the path to Android SDK on your computer:
+    Similar to =:android-user=, this is a system-wide profile that contains
+    global settings common for both =:dev= and =:release= profiles. For
+    instance, it can contain the path to Android SDK on your computer:
 
 #+BEGIN_SRC clojure
 :android-common {:android {:sdk-path "/home/user/path/to/android-sdk"}}
@@ -75,9 +75,9 @@ project map.
 
 ** Using the profiles
 
-   If you follow the template and sample project, =:dev= profile will enabled be
-   default and you won't have to do anything extra to execute commands with this
-   profile.
+   If you follow the architecture from template or sample project, =:dev=
+   profile will be enabled by default and you won't have to do anything extra to
+   execute commands with this profile.
 
    : lein droid doall
 
