@@ -1,6 +1,7 @@
 Leiningen profiles are used by lein-droid to customize the build type of the
 project (debug or release) and conditionally inject certain options into the
-project map.
+project map. The example of using different profiles is shown in [[https://github.com/clojure-android/lein-droid/blob/master/sample/project.clj][sample
+project.clj]].
 
 ** Omitting default profiles
 
@@ -8,8 +9,7 @@ project map.
    to your Android project. The primary reason for this is because =:user=
    profile usually contains plenty of tooling dependencies that, at best,
    wouldn't work on Android, and at worst would crash your application. To avoid
-   this put the following line into the =:profiles= map (see [[https://github.com/clojure-android/lein-droid/blob/master/sample/project.clj][sample
-   project.clj]]):
+   this put the following line into the =:profiles= map:
 
 #+BEGIN_SRC clojure
 :default [:dev]
