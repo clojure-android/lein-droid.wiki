@@ -36,16 +36,21 @@ different lein-droid options.
     use JVM-specific classes. As of Clojure 1.5, excluded namespaces
     are =clojure.parallel= and =clojure.core.reducers=.
 
-*** :assets-path
+*** :assets-paths
 
-    The path to the directory which contains assets for your
-    application. By default its value is ="./assets"=.
+    The list of directories which contain assets used by your application. By
+    default its value is =["./assets"]=.
 
 *** :build-tools-version
 
     By default lein-droid uses the latest version of Android Build
     Tools from =android-sdk-dir/build-tools/=. Use this option to
     force a different version to be used.
+
+*** :build-type
+
+    If it's value is =:release=, lein-droid will perform release-specific
+    operations. This option should be set in the =:release= profile.
 
 *** :dex-opts
 
@@ -129,6 +134,11 @@ different lein-droid options.
     This option should be set to true if you are developing a
     Clojure/Android library that relies on Android SDK to be compiled
     and built..
+
+*** :manifest-template-path
+
+    Path to the Mustache template file of project's manifest file. Defaults to
+    =AndroidManifest.template.xml=.
 
 *** :native-libraries-paths
 
