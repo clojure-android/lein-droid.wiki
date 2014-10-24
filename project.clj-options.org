@@ -316,6 +316,6 @@ different lein-droid options.
 
    If you still want to customize these attributes system-wide for
    Clj-And projects you can put them into =:android-dev= and
-   =android-release= profiles in =profiles.clj=. You can also use
+   =:android-release= profiles in =profiles.clj=. You can also use
    these two profiles for other build-specific options that you want
    to be applied system-wide.
