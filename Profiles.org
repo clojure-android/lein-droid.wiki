@@ -20,9 +20,10 @@ project.clj]].
 
 ** Lein-droid's proposed profiles
 
-   You are free to devise any hierarchy of profiles that suits your project.
-   Since 0.3.x lein-droid doesn't explicitly tamper with project's profiles and
-   completely relies on Leiningen's already powerful profile capabilities.
+   Since 0.3.x lein-droid doesn't explicitly tamper with project's profiles,
+   doesn't rely on them having specific names and completely relies on
+   Leiningen's already powerful profile inheritance capabilities. So you are
+   free to devise any hierarchy of profiles that suits your project.
    Nevertheless, both the sample project and the template offer a simple profile
    hierarchy to get you started.
 
