@@ -1,6 +1,6 @@
 ** Installation
 
-   Lein-droid is a plugin for [[http://leiningen.org/][Leiningen]], so first you should 
+   Lein-droid is a plugin for [[http://leiningen.org/][Leiningen]], so first you should
    make sure you have Leiningen 2.3 or higher installed. To install
    lein-droid as a plugin open your =~/.lein/profiles.clj= file and
    insert the following line into the plugins section:
@@ -36,9 +36,9 @@
    If you are using the latest version 19, you _must_ use JDK7 and
    =neko 3.0.0= or higher.
 
-   You can specify the path to the SDK either globally in
-   =profiles.clj= or on the per-project basis (in
-   =project.clj=). Either way, you should put =:sdk-path= value into =:android= map:
+   You can specify the path to the SDK either globally in =profiles.clj= in
+   [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]] profile, or on the per-project basis (in =project.clj=).
+   Either way, you should put =:sdk-path= value into =:android= map:
 
    #+begin_src clojure
 :android {:sdk-path "/path/to/android-sdk-linux_x86"}
@@ -46,7 +46,7 @@
 
    Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sdk-path][:sdk-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-target-version][:target-version]].
 
-*** Notice for 64-bit Linux users
+*** Note to 64-bit Linux users
 
     You might have problems with running Android SDK on a 64-bit
     system. On my Arch Setup it was enough for me to install
@@ -81,8 +81,9 @@
 
 ** Initial configuration
 
-   When a new project is created, =project.clj= is generated almost ready to be used. The only thing you have to
-   change is to specify the path to your Android SDK (if you haven't already done it in =profiles.clj=).
+   When a new project is created, =project.clj= is generated almost ready to be
+   used. The only thing you have to change is to specify the path to your
+   Android SDK (if you haven't already done it in =profiles.clj=).
 
    You will also eventually have to set the path to private keystore
    and key alias under the =:release= profile. It is needed to sign
@@ -97,10 +98,10 @@
 
    : lein droid doall
 
-   This is the command to go from source code to a running application
-   on your device with REPL ready. You'll use it most of the time when
-   finer-grained build process is not necessary. In case it is, next
-   paragraphs describe building step-by-step.
+   This is the command to go from source code to a running application on your
+   device with REPL ready. You'll use it most of the time when finer-grained
+   build process is not necessary. In case it is, next paragraphs describe the
+   build process step-by-step.
 
 ** Compilation/building
 
@@ -183,17 +184,16 @@
 
    In order to make a release version of your application execute the following command:
 
-   : lein droid release
+   : lein with-profile release droid doall
 
-   This command executes =build=, =apk= and =deploy= subtasks against
-   the project. If you would like to execute specific subtasks in the
-   release mode, just specify their names after:
+   For smaller subtasks you can chain them like in =lein do= command, but
+   remember that you have to mention =droid= every time:
 
-   : lein droid release apk install run
+   : lein with-profile release droid build, droid apk, droid deploy
 
-   Debug versions are automatically signed with debug.keystore which
-   has a standard password and parameters. For the release version you
-   need to obtain/create the personalized keystore.
+   Debug versions are automatically signed with debug.keystore which has a
+   standard password and parameters. For the release version you need to
+   obtain/create the personalized keystore.
 
    You can read a detailed information on what is a keystore and why
    do need signing your applications [[http://developer.android.com/guide/publishing/app-signing.html][here]].
@@ -212,30 +212,25 @@
 
 ** Choosing the device
 
-   By default if you have only one device/emulator currently attached
-   to your computer, the tasks =install=, =run= and =forward-port=
-   will run against it. If there are multiple devices attached you
-   will be prompted to choose the correct device from the list.
+   By default if you have only one device/emulator currently attached to your
+   computer, the tasks =install=, =run= and =forward-port= will run against it.
+   If there are multiple devices attached you will be prompted to choose the
+   correct device from the list.
 
-   You can save some time (that is spent by lein-droid running
-   =adb devices=) by providing the special flags to the task. For
-   example if there is only one physical device connected you can call
-   the tasks in this way: =lein droid install -d= or for the only
-   emulator: =lein droid install -e=. You can even directly specify
-   the device in the command by its serial number:
+   You can save some time (that is spent by lein-droid running =adb devices=) by
+   providing special flags to the task. For example, if there is only one
+   physical device connected you can call the tasks in this way: =lein droid
+   install -d= or for the only emulator: =lein droid install -e=. You can even
+   directly specify the device in the command by its serial number:
 
    : lein droid run -s I29751849af4
 
-   *NOTE:* subtasks don't share any information between them, so if
-   you have two devices and you run =lein droid install, droid run,
-   droid forward-port= you will be prompted to choose the device
-   _three times_. To avoid this you can either specify the flag for
-   each subtask or use the =lein droid deploy= meta-task which
-   executes all above-mentioned tasks and asks for device only once.
-   =release= subtask also accepts arguments to adb at the end of the
-   argument list, for example:
-
-   : lein droid release -s I29751849af4
+   *NOTE:* subtasks don't share any information between them, so if you have two
+   devices and you run =lein do droid install, droid run, droid forward-port=
+   you will be prompted to choose the device _three times_. To avoid this you
+   can either specify the flag for each subtask or use the =lein droid deploy=
+   meta-task which executes all above-mentioned tasks and asks for device only
+   once.
 
 ** Libraries and source dependencies
 
@@ -279,30 +274,15 @@
    - Vim - [[https://github.com/tpope/vim-fireplace][fireplace.vim]]
    - Eclipse - [[https://code.google.com/p/counterclockwise/][Counterclockwise]]
 
-** Compatibility
-
-   To build your Android/Clojure project with Ant you need to have all
-   the dependency libraries in project's =libs/= folder. lein-droid
-   can gather the libraries automatically with the following subtask:
-
-   : lein droid gather-dependencies :dir libs_directory
-
-   If =:dir= option is not provided then =libs/= will be used by
-   default.
-
-   Note that this subtask copies only one version of the library since
-   Android DEX format doesn't allow keeping two versions of the
-   library in one project.
-
 ** Troubleshooting
 
-   If anything strange goes on during the build, try to execute the command with the
-   DEBUG environment variable set to 1. For example, on *NIX machine:
+   If anything strange happens during the build, try to execute the command with
+   the DEBUG environment variable set to 1. For example, on *NIX machine:
 
    : DEBUG=1 lein droid apk
 
-   This will provide the additional information and will show the
-   exact shell commands that are spawned by the plugin.
+   This will provide additional information and will show the exact shell
+   commands that are spawned by the plugin.
 
    To troubleshoot problems on the device you can use the following
    Android SDK command:
@@ -316,9 +296,9 @@
 
 *** Can't connect to the remote REPL
 
-    First, make sure that nREPL server starts on the device. You can
-    see this in Logcat as the application loads. You have to see the
-    following line:
+    First, make sure that nREPL server starts on the device. You can see this in
+    Logcat as the application loads. Execute =adb logcat -s neko.init= to filter
+    the irrelevant output and watch for the following line:
 
     : I/neko.init( 1234 ): Nrepl started at port 9999
 
@@ -336,13 +316,3 @@
 
     You are looking for a process that listens on the port specified
     as your [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-local-port][:repl-local-port]] (or 9999 by default).
-
-    You can also ensure that your application has Internet permissions
-    (required for REPL to work). Lein-droid adds this permission to
-    the debug build automatically, but if everything else fails you
-    can try to add this line to your permission list in
-    =AndroidManifest.xml=:
-
-#+BEGIN_SRC xml
-<uses-permission android:name="android.permission.INTERNET" />
-#+END_SRC
