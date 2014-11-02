@@ -186,10 +186,10 @@
 
    : lein with-profile release droid doall
 
-   For smaller subtasks you can chain them like in =lein do= command, but
-   remember that you have to mention =droid= every time:
+   For smaller subtasks you can chain them using =do= command, but remember that
+   you have to mention =droid= every time:
 
-   : lein with-profile release droid build, droid apk, droid deploy
+   : lein with-profile release do droid build, droid apk, droid deploy
 
    Debug versions are automatically signed with debug.keystore which has a
    standard password and parameters. For the release version you need to

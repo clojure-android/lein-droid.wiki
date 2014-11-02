@@ -86,6 +86,6 @@ project.clj]].
 
    : lein with-profile release droid doall
 
-   The =with-profile= modifier allows you to chain subcommands like =do=:
+   The =with-profile= modifier allows you to chain subcommands using =do=:
 
-   : lein with-profile release droid build, droid apk
+   : lein with-profile release do droid build, droid apk
