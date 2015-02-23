@@ -1,6 +1,6 @@
-Lein-droid supports lean compilation mode via [[http://clojure-android.info/skummet][Project Skummet]]. This gives you
-much faster load time and smaller APK size/memory footprint for your
-Clojure-Android applications.
+Lein-droid supports lean compilation mode via [[http://clojure-android.info/skummet][Project Skummet]]. This gives much
+faster load time and smaller APK size/memory footprint for your Clojure-Android
+applications.
 
 ** Howto
 
@@ -13,8 +13,7 @@ Clojure-Android applications.
                            [neko/neko "3.2.0-preview3" :exclusions [org.clojure-android/clojure]]]
   :jvm-opts ["-Dclojure.compile.ignore-lean-classes=true"]
   :global-vars ^:replace {clojure.core/*warn-on-reflection* true}
-  :android {:use-debug-keystore? true
-            :lean-compile true
+  :android {:lean-compile true
             :skummet-skip-vars ["#'neko.init/init"
                                 "#'neko.context/context"
                                 "#'neko.resource/package-name"
