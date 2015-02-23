@@ -25,6 +25,8 @@
   - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#using-the-profiles][Using the profiles]]
 
+[[https://github.com/clojure-android/lein-droid/wiki/Skummet][*Skummet*]]
+
 *project.clj options*
 
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-android][:android]]
