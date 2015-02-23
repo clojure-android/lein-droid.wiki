@@ -273,6 +273,7 @@
    - Emacs - [[https://github.com/clojure-emacs/cider][cider]] (formerly nrepl.el). Use =M-x cider= to connect.
    - Vim - [[https://github.com/tpope/vim-fireplace][fireplace.vim]]
    - Eclipse - [[https://code.google.com/p/counterclockwise/][Counterclockwise]]
+   - IntelliJ IDEA - [[https://cursiveclojure.com/][Cursive]]
 
 ** Troubleshooting
 
