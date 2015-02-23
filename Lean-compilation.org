@@ -24,6 +24,10 @@ applications.
                                 "#'test.leindroid.sample.main/MainActivity-init"]}}]
 #+END_SRC
 
+   Latest Skummet version:
+
+   [[https://clojars.org/org.skummet/clojure-android][https://clojars.org/org.skummet/clojure-android/latest-version.svg]]
+
    Here we define a new profile called =:lean= that inherits from
    =:release= profile. It overrides dependencies vector with its own one, where
    Clojure is replaced with special Skummet jar, and also Clojure dependency is
