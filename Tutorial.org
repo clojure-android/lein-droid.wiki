@@ -166,9 +166,6 @@
 
 ** Releasing
 
-   /Prior to cutting a release read through the following page:
-   [[https://github.com/clojure-android/lein-droid/wiki/Specifics-of-release-version][Specifics of release version]]./
-
    In order to make a release version of your application execute the following command:
 
    : lein with-profile release droid doall
