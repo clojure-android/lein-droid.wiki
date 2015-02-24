@@ -10,31 +10,19 @@
    If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
 
    #+begin_src clojure
-{:user {:plugins [ [lein-droid "whatever-the-last-version-is"] ]}}
+{:user {:plugins [ [lein-droid "x.y.z"] ]}}
    #+end_src
 
    Now, the first time you try to use the =droid= task, Leiningen will
    automatically download the plugin from Clojars.
 
-   *NB: Neko has a minimal SDK version requirement of 15. This means*
-   *that you need a device with Android 4.0 "Ice Cream Sandwich" or higher to use*
-   *Neko and lein-droid.*
-
 ** Setting the path to Android SDK
 
-   Due to Android's slow transition to JDK7, it is somewhat tricky to
-   setup the SDK properly. Prior to version 19, Android build tools
-   didn't support JDK7 at all. If you want to use *lein-droid* with
-   Android SDK/Build tools <19, make sure you use =neko
-   3.0.0-preview4= or earlier, and either JDK6 or add this line to your
-   =project.clj=:
+   Lein-droid and Neko have the following requirements to Android SDK:
 
-#+begin_src clojure
-:javac-options ["-target" "1.6" "-source" "1.6" "-Xlint:-options"]
-#+end_src
-
-   If you are using the latest version 19, you _must_ use JDK7 and
-   =neko 3.0.0= or higher.
+   - SDK version >=15 (Android 4.0 or higher)
+   - Android Build Tools version >=19
+   - JDK 1.7 or higher
 
    You can specify the path to the SDK either globally in =profiles.clj= in
    [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]] profile, or on the per-project basis (in =project.clj=).
@@ -115,10 +103,10 @@
    and it is specific for the development build - the release version
    will include only those compiled files that are used.
 
-   After the compilation a DEX file is created. This is the most
-   time-consuming operation in the whole process, it fully loads CPU
-   and may last up to 2 minutes. The good thing is that you won't have
-   to do it often since you'll have a REPL available.
+   After the compilation a DEX file is created. This is also quite
+   time-consuming operation, it fully loads CPU and may last for about a minute.
+   The good thing is that you won't have to do it often since you'll have a REPL
+   available.
 
    *NOTE:* You can run the commands separately by executing =lein
    droid code-gen=, =lein droid compile= and =lein droid create-dex=.
@@ -133,33 +121,32 @@
 
    : lein droid apk
 
-   It will crunch the resources, package them, create an APK file, sign
-   it (with either debug or real key - depends on the profile you use)
-   and zipaligns it. The result file will be called
-   *ApplicationName-debug.apk* (for the debug build) or
-   *ApplicationName.apk* (for the release build).
+   It will crunch the resources, package them, create an APK file, sign it (with
+   either debug or real key --- depends on the profile you use) and zipaligns
+   it. The result file will the file called *ApplicationName.apk*.
 
 ** Installing/running
 
-   To install the newly created application to the device run:
+   To install the newly created application on the device run:
 
    : lein droid install
 
    After that, to run your application execute this (of course, you
-   can run it from the device):
+   can run also it from the device):
 
    : lein droid run
 
-   The application will start and run the REPL server by default. To
-   connect to it run the following command:
+   The application will start and run the REPL server by default. To be able to
+   connect to it from your computer execute:
 
-   : lein do droid forward-port, droid repl
+   : lein droid forward-port
 
-   The first command binds the port on the device to the port on the
-   computer (by default they are both 9999). You only have to run this
-   command once per development session (while *adb* daemon is
-   running). The second command connects to the nREPL server using
-   REPLy client.
+   This command binds the port on the device to the port on the computer (by
+   default they are both 9999). At this point you can connect to REPL from any
+   editor/IDE that supports nREPL. Or you can enter REPL directly from the
+   console:
+
+   : lein droid repl
 
    If all goes well you'll see a REPL prompt. Then execute:
 
@@ -169,8 +156,8 @@
 
    Or switch to any other namespace with (ns ...) command.
 
-   You can execute first three subtasks (=install=, =run=,
-   =forward-port=) by running =lein droid deploy=.
+   You can run first three subtasks (=install=, =run=, =forward-port=) by
+   running =lein droid deploy=.
 
    That's all, now you are able to execute Clojure code in a REPL on
    the Android device!
@@ -186,14 +173,14 @@
 
    : lein with-profile release droid doall
 
-   For smaller subtasks you can chain them using =do= command, but remember that
+   For finer subtasks you can chain them using =do= command, but remember that
    you have to mention =droid= every time:
 
    : lein with-profile release do droid build, droid apk, droid deploy
 
    Debug versions are automatically signed with debug.keystore which has a
-   standard password and parameters. For the release version you need to
-   obtain/create the personalized keystore.
+   standard password and parameters. For the release version you need to create
+   a personalized keystore.
 
    You can read a detailed information on what is a keystore and why
    do need signing your applications [[http://developer.android.com/guide/publishing/app-signing.html][here]].
@@ -234,13 +221,12 @@
 
 ** Libraries and source dependencies
 
-   You can use specify common Java dependencies the same way you do in
-   Clojure/JVM projects, by adding them to =:dependencies= vector.
-   Although Android dependencies (that contain resources) cannot be
-   used in such a manner (current Android toolchain limitation), but
-   you can use source (project) dependencies with lein-droid. First
-   you need to go to the dependency directory and initialize a project
-   by running:
+   You can specify common Java dependencies the same way you do in Clojure/JVM
+   projects, by adding them to =:dependencies= vector. Although Android
+   dependencies (that contain resources) cannot be used in such a manner
+   (current Android toolchain limitation), but you can use source (project)
+   dependencies with lein-droid. First you need to go to the dependency
+   directory and initialize a project by running:
 
    : lein init
 
@@ -270,7 +256,7 @@
    port]] specified in =project.clj= (9999 by default). Here are some
    editor plugins that will allow you to do that:
 
-   - Emacs - [[https://github.com/clojure-emacs/cider][cider]] (formerly nrepl.el). Use =M-x cider= to connect.
+   - Emacs - [[https://github.com/clojure-emacs/cider][CIDER]]. Use =M-x cider= to connect.
    - Vim - [[https://github.com/tpope/vim-fireplace][fireplace.vim]]
    - Eclipse - [[https://code.google.com/p/counterclockwise/][Counterclockwise]]
    - IntelliJ IDEA - [[https://cursiveclojure.com/][Cursive]]
