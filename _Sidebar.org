@@ -1,18 +1,10 @@
 *Tutorial*
 
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-installation][Installation]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-setting-the-path-to-android-sdk][Setting the path to Android SDK]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-creating-a-new-project][Creating a new project]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-initial-configuration][Initial configuration]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-quick-start][Quick start]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-compilationbuilding][Compilation/building]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-packaging][Packaging]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-installingrunning][Installing/running]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-releasing][Releasing]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-choosing-the-device][Choosing the device]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-libraries-and-source-dependencies][Libraries and source dependencies]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-repl-clients][REPL clients]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-compatibility][Compatibility]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-troubleshooting][Troubleshooting]]
 
 *Profiles*

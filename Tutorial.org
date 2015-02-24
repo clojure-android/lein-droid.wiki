@@ -131,8 +131,8 @@
 
    : lein droid install
 
-   After that, to run your application execute this (of course, you
-   can run also it from the device):
+   After that, to run your application execute this (you can also start the app
+   from the device, of course):
 
    : lein droid run
 
@@ -142,9 +142,9 @@
    : lein droid forward-port
 
    This command binds the port on the device to the port on the computer (by
-   default they are both 9999). At this point you can connect to REPL from any
-   editor/IDE that supports nREPL. Or you can enter REPL directly from the
-   console:
+   default they are both 9999). At this point you can connect to the REPL from
+   any editor/IDE that supports nREPL. Or you can enter the REPL directly from
+   the console:
 
    : lein droid repl
 
@@ -156,8 +156,8 @@
 
    Or switch to any other namespace with (ns ...) command.
 
-   You can run first three subtasks (=install=, =run=, =forward-port=) by
-   running =lein droid deploy=.
+   You can substitute first three subtasks (=install=, =run=, =forward-port=)
+   with single =lein droid deploy=.
 
    That's all, now you are able to execute Clojure code in a REPL on
    the Android device!
