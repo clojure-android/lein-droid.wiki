@@ -21,11 +21,11 @@ project.clj]].
 ** Lein-droid's proposed profiles
 
    Since 0.3.x lein-droid doesn't explicitly tamper with project's profiles,
-   doesn't rely on them having specific names and completely relies on
-   Leiningen's already powerful profile inheritance capabilities. So you are
-   free to devise any hierarchy of profiles that suits your project.
-   Nevertheless, both the sample project and the template offer a simple profile
-   hierarchy to get you started.
+   doesn't rely on them having specific names, but instead uses Leiningen's
+   already powerful profile inheritance capabilities. So you are free to devise
+   any hierarchy of profiles that suits your project. Nevertheless, both the
+   sample project and the template offer a simple profile hierarchy to get you
+   started.
 
 *** :dev
 
@@ -49,14 +49,9 @@ project.clj]].
     example, if you use CIDER it can look like this:
 
 #+BEGIN_SRC clojure
-:android-user {:dependencies [[cider/cider-nrepl "0.8.0-SNAPSHOT"]]
-               :repl-options {:nrepl-middleware
-                              [cider.nrepl.middleware.complete/wrap-complete
-                               cider.nrepl.middleware.inspect/wrap-inspect
-                               cider.nrepl.middleware.stacktrace/wrap-stacktrace
-                               cider.nrepl.middleware.macroexpand/wrap-macroexpand
-                               cider.nrepl.middleware.trace/wrap-trace
-                               cider.nrepl.middleware.undef/wrap-undef]}}
+:android-user {:dependencies [[cider/cider-nrepl "0.8.1"]]
+               :android {:aot-exclude-ns ["cider.nrepl.middleware.util.java.parser"
+                                          "cider.nrepl" "cider-nrepl.plugin"]}}
 #+END_SRC
 
 *** :android-common

@@ -9,7 +9,6 @@
 
 *Profiles*
 
-- [[https://github.com/clojure-android/lein-droid/wiki/Profiles#omitting-default-profiles][Omitting default profiles]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#lein-droids-proposed-profiles][Lein-droid’s proposed profiles]]
   - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#dev][:dev]]
   - [[https://github.com/clojure-android/lein-droid/wiki/Profiles#release][:release]]
