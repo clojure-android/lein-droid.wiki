@@ -54,6 +54,7 @@
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-storepass][:storepass]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-support-libraries][:support-libraries]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-target-version][:target-version]]
+  - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#use-debug-keystore][:use-debug-keystore]]
   - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-use-google-api][:use-google-api]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-dependencies][:dependencies]]
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-global-vars][:global-vars]]

@@ -247,13 +247,18 @@ different lein-droid options.
     You can also use a keyword instead of a number for certain SDK
     versions. Here's the mapping:
 
-    | Keyword        | Version number |
-    |----------------+----------------|
-    | =:froyo=       |              8 |
-    | =:gingerbread= |             10 |
-    | =:honeycomb=   |             13 |
-    | =:ics=         |             15 |
-    | =:jelly-bean=  |             17 |
+    | Keyword       | Version number |
+    |---------------+----------------|
+    | =:ics=        |             15 |
+    | =:jelly-bean= |             18 |
+    | =:kitkat=     |             19 |
+    | =:lollipop=   |             21 |
+
+*** :use-debug-keystore
+
+    Force usage of debug keystore for signing the APK regardless of the
+    [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#build-type][:build-type]] option. Useful to test the release builds without having to
+    enter release keystore credentials.
 
 *** :use-google-api
 

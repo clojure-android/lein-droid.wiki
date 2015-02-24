@@ -195,7 +195,8 @@
    After you execute the command you will be asked few more
    questions, and then a keystore will be generated.
 
-   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keystore-path][:keystore-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-key-alias][:key-alias]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sigalg][:sigalg]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-storepass][:storepass]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keypass][:keypass]].
+   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keystore-path][:keystore-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-key-alias][:key-alias]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sigalg][:sigalg]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-storepass][:storepass]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keypass][:keypass]],
+   [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#use-debug-keystore][:use-debug-keystore]].
 
 ** Choosing the device
 
