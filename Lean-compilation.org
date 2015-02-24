@@ -10,7 +10,8 @@ applications.
 :lean
 [:release
  {:dependencies ^:replace [[org.skummet/clojure-android "1.7.0-alpha5-r1" :use-resources true]
-                           [neko/neko "3.2.0-preview3" :exclusions [org.clojure-android/clojure]]]
+                           [neko/neko "3.2.0-preview3"]]
+  :exclusions [[org.clojure/clojure]]
   :jvm-opts ["-Dclojure.compile.ignore-lean-classes=true"]
   :global-vars ^:replace {clojure.core/*warn-on-reflection* true}
   :android {:lean-compile true
@@ -28,18 +29,16 @@ applications.
 
    [[https://clojars.org/org.skummet/clojure-android][https://clojars.org/org.skummet/clojure-android/latest-version.svg]]
 
-   Here we define a new profile called =:lean= that inherits from
-   =:release= profile. It overrides dependencies vector with its own one, where
-   Clojure is replaced with special Skummet jar, and also Clojure dependency is
-   excluded from Neko. You should do this for every dependency you include in
-   your project, because you can't have both Clojure and Skummet on your
-   classpath. =:jvm-opts= line is just necessary. =:globar-vars= is added here
-   because =*warn-on-reflection*= Var has to be namespace-qualified with
-   Skummet. =:lean-compile= parameter is also just necessary.
-   =:skummet-skip-vars= is a list of Vars that should not be lean-compiled.
-   Besides the given list of Neko vars you should include there all gen-classed
-   methods (like the shown =-onCreate=, =init= etc) and other Vars that you
-   reference directly in one way or another.
+   Here we define a new profile called =:lean= that inherits from =:release=
+   profile. It replaces the dependency list with the one having a special
+   Skummet dependency. Following =:exclusions= like makes sure that regular
+   Clojure does not get included from dependencies. =:jvm-opts= line is just
+   necessary. =:globar-vars= is added here because =*warn-on-reflection*= Var
+   has to be namespace-qualified with Skummet. =:lean-compile= parameter is also
+   just necessary. =:skummet-skip-vars= is a list of Vars that should not be
+   lean-compiled. Besides the given list of Neko vars you should include there
+   all gen-classed methods (like the shown =-onCreate=, =init= etc) and other
+   Vars that you reference directly in one way or another.
 
    After you include and customize this profile, you can build your application
    with:
