@@ -226,7 +226,7 @@
    dependencies with lein-droid. First you need to go to the dependency
    directory and initialize a project by running:
 
-   : lein init
+   : lein droid init
 
    This will create =project.clj= file with a library flag. You may
    also want to specify [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-java-only][:java-only]] flag as =true= for Java libraries,
