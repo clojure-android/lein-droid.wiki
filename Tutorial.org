@@ -21,7 +21,7 @@
    Lein-droid and Neko have the following requirements to Android SDK:
 
    - SDK version >=15 (Android 4.0 or higher)
-   - Android Build Tools version >=19
+   - Android Build Tools version >=20
    - JDK 1.7 or higher
 
    You can specify the path to the SDK either globally in =profiles.clj= in
