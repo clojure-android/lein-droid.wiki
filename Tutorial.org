@@ -89,11 +89,6 @@
    used. The only thing you have to change is to specify the path to your
    Android SDK (if you haven't already done it in =profiles.clj=).
 
-   You will also eventually have to set the path to private keystore
-   and key alias under the =:release= profile. It is needed to sign
-   your release version of the application. When signing you will be
-   prompted a store password and a key password.
-
    For the full list of supported options see [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options][this file]].
 
 ** Quick start
@@ -191,12 +186,14 @@
 
    : lein with-profile release do droid build, droid apk, droid deploy
 
-   Debug versions are automatically signed with debug.keystore which has a
-   standard password and parameters. For the release version you need to create
-   a personalized keystore.
+   Debug versions are automatically signed with =debug.keystore= which has a
+   standard password and parameters. For the release version that can be
+   published in Play Market you need to create a personalized keystore. If you
+   just want to test how your application works in release mode, put
+   =:use-debug-keystore true= in the =:android= map of the =:release= profile.
 
-   You can read a detailed information on what is a keystore and why
-   do need signing your applications [[http://developer.android.com/guide/publishing/app-signing.html][here]].
+   You can read a detailed information on what is a keystore and why signing
+   your applications is necessary [[http://developer.android.com/guide/publishing/app-signing.html][here]].
 
    To create a personal keystore execute this:
 
@@ -205,8 +202,8 @@
    The last parameter /validity/ specifies in days for how long should
    the key be valid. In the example we set it to be 100 years.
 
-   After you execute the command you will be asked few more
-   questions, and then a keystore will be generated.
+   After you execute the command you will be asked few more questions, and then
+   a keystore will be generated.
 
    Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keystore-path][:keystore-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-key-alias][:key-alias]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sigalg][:sigalg]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-storepass][:storepass]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keypass][:keypass]],
    [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#use-debug-keystore][:use-debug-keystore]].
@@ -225,13 +222,6 @@
    directly specify the device in the command by its serial number:
 
    : lein droid run -s I29751849af4
-
-   *NOTE:* subtasks don't share any information between them, so if you have two
-   devices and you run =lein do droid install, droid run, droid forward-port=
-   you will be prompted to choose the device _three times_. To avoid this you
-   can either specify the flag for each subtask or use the =lein droid deploy=
-   meta-task which executes all above-mentioned tasks and asks for device only
-   once.
 
 ** Libraries and source dependencies
 
@@ -298,22 +288,20 @@
 *** Can't connect to the remote REPL
 
     First, make sure that nREPL server starts on the device. You can see this in
-    Logcat as the application loads. Execute =adb logcat -s neko.init= to filter
-    the irrelevant output and watch for the following line:
+    Logcat as the application loads. Execute =adb logcat -s neko.tools.repl= to
+    filter the irrelevant output and watch for the following line:
 
-    : I/neko.init( 1234 ): Nrepl started at port 9999
+    : I/neko.tools.repl( 1234 ): Nrepl started at port 9999
 
-    If you can't see this, then probably =neko.init/init= was not
-    called. This only happens if you neither use the default
-    =SplashActivity.java=, nor =defactivity= to create your
-    activities. In this case you have to call [[https://github.com/clojure-android/neko/wiki/Namespaces#wiki-nekoinit][neko.init/init]] manually.
+    If you can't see this, then probably =neko.tools.repl/init= was not called.
+    This only happens if you don't use the default =SplashActivity.java=. In
+    this case you have to call =neko.tools.repl/init= manually.
 
-    If nREPL starts, then check if the device port is forwarded to
-    your machine. Execute =lein droid forward-port= (=droid doall=
-    metatask does this as well) and view the list of listened ports.
-    On GNU/Linux you can do:
+    If nREPL starts, then check if the device port is forwarded to your machine.
+    Execute =lein droid forward-port= (=droid doall= metatask does this as well)
+    and view the list of listened ports. On GNU/Linux you can do:
 
     : netstat -plnt
 
-    You are looking for a process that listens on the port specified
-    as your [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-local-port][:repl-local-port]] (or 9999 by default).
+    You are looking for a process that listens on the port specified as your
+    [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-local-port][:repl-local-port]] (or 9999 by default).
