@@ -41,7 +41,22 @@
     lib32-ncurses from *multilib* repository. Here's the [[http://dev.fuzzee.co.uk/2011/05/android-sdk-on-64bit-fedora-14/][guide]] how
     to deal with this on Fedora (thanks to Przemysław Wojnowski for this).
 
-** [[https://github.com/clojure-android/lein-droid/wiki/Setting-up-CIDER][Setting up CIDER]]
+** Setting up CIDER
+
+   If you use CIDER, and want to enable its additional features in your
+   Clojure-Android application, put the following profile into your
+   =profiles.clj= file.
+
+#+BEGIN_SRC clojure
+:android-user {:dependencies [[cider/cider-nrepl "0.9.1"]]
+               :android {:aot-exclude-ns ["cider.nrepl.middleware.util.java.parser"
+                                          "cider.nrepl" "cider-nrepl.plugin"]}}
+#+END_SRC
+
+   Notice that you have to add =cider-nrepl= dependency even if already have it
+   in your =:user= profile. This is because Clojure-Android applications do not
+   merge =:user= profile as described [[https://github.com/clojure-android/lein-droid/wiki/Profiles#omitting-default-profiles][here]].
+
 ** Creating a new project
 
    To create a new Android project execute the following command:
