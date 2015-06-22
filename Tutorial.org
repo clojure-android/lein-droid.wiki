@@ -41,6 +41,7 @@
     lib32-ncurses from *multilib* repository. Here's the [[http://dev.fuzzee.co.uk/2011/05/android-sdk-on-64bit-fedora-14/][guide]] how
     to deal with this on Fedora (thanks to Przemysław Wojnowski for this).
 
+** [[https://github.com/clojure-android/lein-droid/wiki/Setting-up-CIDER][Setting up CIDER]]
 ** Creating a new project
 
    To create a new Android project execute the following command:
