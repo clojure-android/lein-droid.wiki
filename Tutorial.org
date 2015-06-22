@@ -21,7 +21,7 @@
    Lein-droid and Neko have the following requirements to Android SDK:
 
    - SDK version >=15 (Android 4.0 or higher)
-   - Android Build Tools version >=19
+   - Android Build Tools version >=20
    - JDK 1.7 or higher
 
    You can specify the path to the SDK either globally in =profiles.clj= in
@@ -226,7 +226,7 @@
    dependencies with lein-droid. First you need to go to the dependency
    directory and initialize a project by running:
 
-   : lein init
+   : lein droid init
 
    This will create =project.clj= file with a library flag. You may
    also want to specify [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-java-only][:java-only]] flag as =true= for Java libraries,
