@@ -9,16 +9,14 @@ applications.
 #+BEGIN_SRC clojure
 :lean
 [:release
- {:dependencies ^:replace [[org.skummet/clojure-android "1.7.0-alpha5-r1" :use-resources true]
-                           [neko/neko "3.2.0-preview3"]]
-  :exclusions [[org.clojure/clojure]]
+ {:dependencies ^:replace [[org.skummet/clojure-android "1.7.0-RC1-r2" :use-resources true]
+                           [neko/neko "4.0.0-alpha1"]]
+  :exclusions [[org.clojure/clojure]
+               [org.clojure-android/clojure]]
   :jvm-opts ["-Dclojure.compile.ignore-lean-classes=true"]
   :global-vars ^:replace {clojure.core/*warn-on-reflection* true}
   :android {:lean-compile true
-            :skummet-skip-vars ["#'neko.init/init"
-                                "#'neko.context/context"
-                                "#'neko.resource/package-name"
-                                "#'neko.-utils/keyword->static-field"
+            :skummet-skip-vars ["#'neko.-utils/keyword->static-field"
                                 "#'neko.-utils/keyword->setter"
                                 "#'neko.ui.traits/get-display-metrics"
                                 "#'test.leindroid.sample.main/MainActivity-onCreate"
@@ -27,7 +25,7 @@ applications.
 
    Latest Skummet version:
 
-   [[https://clojars.org/org.skummet/clojure-android][https://clojars.org/org.skummet/clojure-android/latest-version.svg]]
+   [[https://clojars.org/org.skummet/clojure][https://clojars.org/org.skummet/clojure/latest-version.svg]]
 
    Here we define a new profile called =:lean= that inherits from =:release=
    profile. It replaces the dependency list with the one having a special
