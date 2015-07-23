@@ -18,19 +18,18 @@ Conversion to Dalvik format failed:
 Unable to execute dex: method ID not in [0, 0xffff]: 65536
 #+END_SRC
 
-This means that you've hit the 65k method limit that is imposed by DEX format.
-It usually happens after you add a few big (or many small) dependencies to
-your project. In order to make your project build again perform the following
-steps:
+This means that you've hit the 65k method limit which is imposed by DEX format.
+It usually happens after you add a few big (or many small) dependencies to your
+project. In order to make your project build again perform these steps:
 
 - In =project.clj= add the following lines to =:android= map:
 
-#+BEGIN_SRC clojure
+  #+BEGIN_SRC clojure
 :multi-dex true
 :multi-dex-proguard-conf-path "build/proguard-multi-dex.cfg"
-#+END_SRC
+  #+END_SRC
 
-  The file =build/proguard-multi-dex.cfg= should already be in your project
+- The file =build/proguard-multi-dex.cfg= should already be in your project
   folder if you created the project recently. Otherwise you can copy it from
   [[https://github.com/clojure-android/lein-droid/blob/master/sample/build/proguard-multi-dex.cfg][here]].
 - Remove "incremental" from =:dex-opts= option in =:android= map. Multidexing
@@ -42,5 +41,5 @@ steps:
   classes into several DEX files. Multidexing build is somewhat slower but it is
   the only option to overcome the 65k limit.
 
-  [[https://developer.android.com/intl/zh-CN/tools/building/multidex.html][More about multidexing]].
+  [[https://developer.android.com/tools/building/multidex.html][More about multidexing]].
 
