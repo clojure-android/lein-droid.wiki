@@ -4,7 +4,7 @@
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-creating-a-new-project][Creating a new project]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-quick-start][Quick start]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#libraries-and-dependencies][Libraries and dependencies]]
-- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-repl-clients][REPL clients]]
+- [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#editors-and-ides][Editors and IDEs]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#wiki-troubleshooting][Troubleshooting]]
 
 *Profiles*

@@ -253,7 +253,7 @@
 
     There are various support libraries (like =v4=, =v3=, several =v7='s) that
     serve different purposes. The version of the dependency (in this case
-    =18.0.0= should usually match the =:target-version=. You can discover which
+    =18.0.0=) should usually match the =:target-version=. You can discover which
     support libraries are available, and what their versions are by browsing
     =<sdk-path>/extras/android/m2repository= directory on your disk.
 
@@ -263,7 +263,9 @@
     support libraries, the necessary repository is already included. The
     following line will pull all Play Services modules into your app:
 
-    : [com.google.android.gms/play-services "7.0.0" :extension "aar"]
+    #+BEGIN_SRC clojure
+    [com.google.android.gms/play-services "7.0.0" :extension "aar"]
+    #+END_SRC
 
     Usually you won't be needing all of those, so you should rather specify
     concrete modules like =play-services-analytics=. List of all modules and
@@ -273,7 +275,7 @@
 
     This topic has it's own page.
 
-** REPL clients
+** Editors and IDEs
 
    *Neko* uses [[https://github.com/clojure/tools.nrepl][nREPL]] as REPL backend, so you can connect to it using
    your favorite editor with the nREPL plugin. You will have to
