@@ -180,6 +180,21 @@
 
    Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-device-port][:repl-device-port]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-repl-local-port][:repl-local-port]].
 
+*** Choosing the device
+
+    By default if you have only one device/emulator currently attached to your
+    computer, the tasks =install=, =run= and =forward-port= will run against it.
+    If there are multiple devices attached you will be prompted to choose the
+    correct device from the list.
+
+    You can save some time (that is spent by lein-droid running =adb devices=) by
+    providing special flags to the task. For example, if there is only one
+    physical device connected you can call the tasks in this way: =lein droid
+    deploy -d= or for the only emulator: =lein droid deploy -e=. You can even
+    directly specify the device in the command by its serial number:
+
+    : lein droid deploy -s I29751849af4
+
 ** Releasing
 
    In order to make a release version of your application execute the following command:
@@ -213,21 +228,6 @@
    Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keystore-path][:keystore-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-key-alias][:key-alias]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sigalg][:sigalg]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-storepass][:storepass]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-keypass][:keypass]],
    [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#use-debug-keystore][:use-debug-keystore]].
 
-** Choosing the device
-
-   By default if you have only one device/emulator currently attached to your
-   computer, the tasks =install=, =run= and =forward-port= will run against it.
-   If there are multiple devices attached you will be prompted to choose the
-   correct device from the list.
-
-   You can save some time (that is spent by lein-droid running =adb devices=) by
-   providing special flags to the task. For example, if there is only one
-   physical device connected you can call the tasks in this way: =lein droid
-   deploy -d= or for the only emulator: =lein droid deploy -e=. You can even
-   directly specify the device in the command by its serial number:
-
-   : lein droid deploy -s I29751849af4
-
 ** Libraries and dependencies
 
    You can specify common Java and Clojure dependencies the same way you do in Clojure/JVM
@@ -242,7 +242,7 @@
    regular JAR dependencies, by adding them to =:dependencies= vector and
    specifying =aar= extension. For example:
 
-   : [com.github.gabrielemariotti.cards/cardslib-core "2.1.0" :extension "aar"]
+   : [com.github.gabrielemariotti.cards/library "1.9.1" :extension "aar"]
 
 *** [[http://developer.android.com/intl/zh-CN/tools/support-library/index.html][Support libraries]]
 
