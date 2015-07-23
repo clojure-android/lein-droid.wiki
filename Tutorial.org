@@ -230,29 +230,28 @@
 
 ** Libraries and dependencies
 
-   You can specify common Java and Clojure dependencies the same way you do in Clojure/JVM
-   projects, by adding them to =:dependencies= vector. Although Android
-   dependencies (that contain resources) cannot be used in such a manner
-   (current Android toolchain limitation), but you can use source (project)
-   dependencies with lein-droid. First you need to go to the dependency
-   directory and initialize a project by running:
-
-   Android dependencies that contain resources have a special format --- AAR ---
-   which is slightly different from JAR. You can specify them in the same way as
+   You can specify common Java and Clojure dependencies the same way you do in
+   Clojure/JVM projects, by adding them to =:dependencies= vector. Android
+   libraries that contain resources have a special format --- AAR --- which
+   is slightly different from JAR. You can specify them in the same way as
    regular JAR dependencies, by adding them to =:dependencies= vector and
-   specifying =aar= extension. For example:
+   mentioning =aar= extension. For example:
 
-   : [com.github.gabrielemariotti.cards/library "1.9.1" :extension "aar"]
+   #+BEGIN_SRC clojure
+   [com.github.gabrielemariotti.cards/library "1.9.1" :extension "aar"]
+   #+END_SRC
 
 *** [[http://developer.android.com/intl/zh-CN/tools/support-library/index.html][Support libraries]]
 
-    Lein-droid automatically makes available a local repository with Android
-    Support libraries. You can simply add the correct dependency to the list.
+    Lein-droid automatically makes available the local repository with Android
+    Support libraries. You can simply add the required dependency to the list.
     Example:
 
-    : [com.android.support/appcompat-v7 "18.0.0" :extension "aar"]
+    #+BEGIN_SRC clojure
+    [com.android.support/appcompat-v7 "18.0.0" :extension "aar"]
+    #+END_SRC
 
-    There are several support libraries (like =v4=, =v3=, various =v7=s) that
+    There are various support libraries (like =v4=, =v3=, several =v7='s) that
     serve different purposes. The version of the dependency (in this case
     =18.0.0= should usually match the =:target-version=. You can discover which
     support libraries are available, and what their versions are by browsing
