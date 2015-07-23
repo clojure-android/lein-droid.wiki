@@ -121,7 +121,7 @@
    DEXing step may fail if you hit a 65k method limit that Android tooling
    imposes on DEX files. This usually happens when you add big dependencies to
    your project. If you see an error that somehow refers to 65 thousand methods,
-   you need to enable multi-dex build of your project. See this page for the
+   you need to enable multi-dex build of your project. See [[https://github.com/clojure-android/lein-droid/wiki/MultiDEX-project][this page]] for
    details.
 
    *NOTE:* You can run the commands separately by executing =lein

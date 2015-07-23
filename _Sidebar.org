@@ -21,6 +21,10 @@
 - [[https://github.com/clojure-android/lein-droid/wiki/Lean-compilation#howto][Howto]]
 - [[https://github.com/clojure-android/lein-droid/wiki/Lean-compilation#example][Example]]
 
+*Multi-DEX project*
+
+- [[https://github.com/clojure-android/lein-droid/wiki/MultiDEX-project][Overcome DEX method limit]]
+
 *project.clj options*
 
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-android][:android]]
