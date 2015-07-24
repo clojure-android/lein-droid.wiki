@@ -53,10 +53,10 @@
 
    : lein new droid <project-name> <package-name> [optional-args]
 
-   /The order is important: =new= comes before =droid=. =lein droid new= is also/
-   /a correct command, but it requires lein-droid to be already present on the/
-   /classpath, so you won't be able to use it outside existing Clojure-Android/
-   /project./
+   /The order is important:/ =new= /comes before/ =droid=. =lein droid new= /is/
+   /also a correct command, but it requires lein-droid to be already present on/
+   /the classpath, so you won't be able to use it outside existing/
+   /Clojure-Android project./
 
    =project-name= is the name of the new Clojure project. By default
    it also acts as an Android application name but you can specify a custom
