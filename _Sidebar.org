@@ -25,6 +25,11 @@
 
 - [[https://github.com/clojure-android/lein-droid/wiki/MultiDEX-project][Overcome DEX method limit]]
 
+*Hacking the plugin*
+
+- [[https://github.com/clojure-android/lein-droid/wiki/Hacking-the-plugin#code-layout][Code layout]]
+- [[https://github.com/clojure-android/lein-droid/wiki/Hacking-the-plugin#dev-environment][Dev environment]]
+
 *project.clj options*
 
 - [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-android][:android]]
