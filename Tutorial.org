@@ -1,38 +1,28 @@
 ** Installation
 
-   Lein-droid is a plugin for [[http://leiningen.org/][Leiningen]], so first you should
-   make sure you have Leiningen 2.3 or higher installed. To install
-   lein-droid as a plugin open your =~/.lein/profiles.clj= file and
-   insert the following line into the plugins section:
+   Lein-droid is a plugin for [[http://leiningen.org/][Leiningen]], so you should make sure you have
+   Leiningen 2.3 or higher installed. This is all installation you have to do.
+   When you create a new project with =lein new droid=, the template will be
+   downloaded automatically, and inside the project folder lein-droid will be
+   already available.
 
-   [[https://clojars.org/lein-droid][https://clojars.org/lein-droid/latest-version.svg]]
+*** Setting the path to Android SDK
 
-   If you do not already have a =~/.lein/profiles.clj= file, create it with the following content:
+    Lein-droid and Neko have the following requirements to Android SDK:
 
-   #+begin_src clojure
-{:user {:plugins [ [lein-droid "x.y.z"] ]}}
-   #+end_src
+    - SDK version >=15 (Android 4.0.3 or higher)
+    - Android Build Tools version >=20
+    - JDK 1.7 or higher
 
-   Now, the first time you try to use the =droid= task, Leiningen will
-   automatically download the plugin from Clojars.
+    You can specify the path to the SDK either globally in =profiles.clj= in
+    [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]] profile, or on the per-project basis (in =project.clj=).
+    Either way, you should put =:sdk-path= value into =:android= map:
 
-** Setting the path to Android SDK
+    #+begin_src clojure
+    :android {:sdk-path "/path/to/android-sdk-linux_x86"}
+    #+end_src
 
-   Lein-droid and Neko have the following requirements to Android SDK:
-
-   - SDK version >=15 (Android 4.0 or higher)
-   - Android Build Tools version >=20
-   - JDK 1.7 or higher
-
-   You can specify the path to the SDK either globally in =profiles.clj= in
-   [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]] profile, or on the per-project basis (in =project.clj=).
-   Either way, you should put =:sdk-path= value into =:android= map:
-
-   #+begin_src clojure
-:android {:sdk-path "/path/to/android-sdk-linux_x86"}
-   #+end_src
-
-   Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sdk-path][:sdk-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-target-version][:target-version]].
+    Related options: [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-sdk-path][:sdk-path]], [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-target-version][:target-version]].
 
 *** Note to 64-bit Linux users
 
@@ -41,11 +31,11 @@
     lib32-ncurses from *multilib* repository. Here's the [[http://dev.fuzzee.co.uk/2011/05/android-sdk-on-64bit-fedora-14/][guide]] how
     to deal with this on Fedora (thanks to Przemysław Wojnowski for this).
 
-** Setting up CIDER
+*** Setting up CIDER
 
-   If you use CIDER, and want to enable its additional features in your
-   Clojure-Android application, put the following profile into your
-   =profiles.clj= file.
+    If you use CIDER, and want to enable its additional features in your
+    Clojure-Android application, put the following profile into your
+    =profiles.clj= file.
 
 #+BEGIN_SRC clojure
 :android-user {:dependencies [[cider/cider-nrepl "0.9.1"]]
@@ -53,19 +43,24 @@
                                           "cider.nrepl" "cider-nrepl.plugin"]}}
 #+END_SRC
 
-   Notice that you have to add =cider-nrepl= dependency even if already have it
-   in your =:user= profile. This is because Clojure-Android applications do not
-   merge =:user= profile as described [[https://github.com/clojure-android/lein-droid/wiki/Profiles#omitting-default-profiles][here]].
+    Notice that you have to add =cider-nrepl= dependency even if already have it
+    in your =:user= profile. This is because Clojure-Android applications do not
+    merge =:user= profile as described [[https://github.com/clojure-android/lein-droid/wiki/Profiles#omitting-default-profiles][here]].
 
 ** Creating a new project
 
    To create a new Android project execute the following command:
 
-   : lein droid new <project-name> <package-name> [optional-args]
+   : lein new droid <project-name> <package-name> [optional-args]
 
-   =project-name= is the name of the new Clojure project. By
-   default it also acts as an Android application name but you can
-   specify a custom application name in the optional arguments.
+   /The order is important: =new= comes before =droid=. =lein droid new= is also/
+   /a correct command, but it requires lein-droid to be already present on the/
+   /classpath, so you won't be able to use it outside existing Clojure-Android/
+   /project./
+
+   =project-name= is the name of the new Clojure project. By default
+   it also acts as an Android application name but you can specify a custom
+   application name in the optional arguments.
 
    =package-name= represents an Android package name by which all applications are distinguished.
    Package name should have at least two levels (like
@@ -76,21 +71,22 @@
 
    - =:activity= --- name of the main Activity class in the application.
    - =:target-sdk= --- version of Android you want to compiler the app against.
+   - =:min-sdk= --- minimal Android version your app still supports.
    - =:app-name= --- name of the application as seen in the App Drawer.
 
    For example:
 
-   : lein droid new superapp my.company.superapp :activity MyActivity :target-sdk 15 :app-name SuperApp
+   : lein new droid superapp my.company.superapp :activity MyActivity :target-sdk 15 :app-name SuperApp
 
    You can change these options later by editing =project.clj= and source files.
 
-** Initial configuration
+*** Initial configuration
 
-   When a new project is created, =project.clj= is generated almost ready to be
-   used. The only thing you have to change is to specify the path to your
-   Android SDK (if you haven't already done it in =profiles.clj=).
+    When a new project is created, =project.clj= is generated almost ready to be
+    used. The only thing you have to change is to specify the path to your
+    Android SDK (if you haven't already done it in =profiles.clj=).
 
-   For the full list of supported options see [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options][this file]].
+    For the full list of supported options see [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options][this file]].
 
 ** Quick start
 
