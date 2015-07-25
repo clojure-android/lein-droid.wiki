@@ -25,6 +25,11 @@
 
 - [[https://github.com/clojure-android/lein-droid/wiki/MultiDEX-project][Overcome DEX method limit]]
 
+*Creating AAR libraries*
+
+- [[https://github.com/clojure-android/lein-droid/wiki/Creating-AAR-libraries#creating-a-new-library-project][New project]]
+- [[https://github.com/clojure-android/lein-droid/wiki/Creating-AAR-libraries#converting-an-existing-library-project][Existing project]]
+
 *Hacking the plugin*
 
 - [[https://github.com/clojure-android/lein-droid/wiki/Hacking-the-plugin#code-layout][Code layout]]

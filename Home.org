@@ -10,5 +10,7 @@ Welcome to the lein-droid wiki!
 
 [[https://github.com/clojure-android/lein-droid/wiki/MultiDEX-project][MultiDEX project]]
 
+[[https://github.com/clojure-android/lein-droid/wiki/Creating-AAR-libraries][Creating AAR libraries]]
+
 [[https://github.com/clojure-android/lein-droid/wiki/Hacking-the-plugin][Hacking the plugin]]
 
