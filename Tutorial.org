@@ -267,9 +267,9 @@
     concrete modules like =play-services-analytics=. List of all modules and
     their versions can be found in =<sdk-path>/extras/google/m2repository=.
 
-*** Creating own AAR packages
+*** Creating your own AAR packages
 
-    This topic has it's own page.
+    This topic has its [[https://github.com/clojure-android/lein-droid/wiki/Creating-AAR-libraries][own page]].
 
 ** Editors and IDEs
 
