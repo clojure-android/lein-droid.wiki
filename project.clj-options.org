@@ -194,7 +194,7 @@ different lein-droid options.
 
 *** :res-path
 
-    Path to resources folder. By default it is set to ="./res"=.
+    Path to resources folder. By default it is set to =./res=.
 
 *** :resource-jars-paths
 
