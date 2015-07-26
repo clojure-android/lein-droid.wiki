@@ -124,6 +124,11 @@ different lein-droid options.
     It is better to set this option in =~/.lein/profiles.clj= for
     better repeatability.
 
+*** :lean-compile
+
+    When set to true, lein-droid will compile the application using Skummet. See
+    details and usage specifics [[https://github.com/clojure-android/lein-droid/wiki/Lean-compilation#howto][here]].
+
 *** :library
 
     This option should be set to true if you are developing a
@@ -142,9 +147,32 @@ different lein-droid options.
     =AndroidManifest.xml= file here instead, if your manifest doesn't require
     any templating.
 
+*** :multi-dex
+
+    When set to true, multiple DEX files will be generated for the application.
+    Use this option when you hit the [[https://github.com/clojure-android/lein-droid/wiki/MultiDEX-project][65k method limit]].
+
+*** :multi-dex-proguard-conf-path
+
+    Path to special Proguard configuration file that determines which classes
+    should go to a primary DEX file. An example of such file is generated in
+    =build/proguard-minify.cfg=.
+
 *** :native-libraries-paths
 
     A list of native libraries to include into your application.
+
+*** :proguard-execute
+
+    When set to true, lein-droid will minify and optimize the compiled code
+    using [[http://proguard.sourceforge.net/][Proguard]]. This option makes sense only with =:lean-compile true=,
+    because regular Clojure-compiled projects are incompatible with Proguard.
+
+*** :proguard-conf-path
+
+    Path to Proguard configuration file that tells which classes should be kept
+    or removed. An example of such file is generated in
+    =build/proguard-minify.cfg=.
 
 *** :rename-manifest-package
 
@@ -193,6 +221,11 @@ different lein-droid options.
     the default =SHA1withRSA=, you can specify it using this
     parameter. For example, if your keystore was generated using DSA,
     you should set this parameter to =SHA1withDSA=.
+
+*** :skummet-skip-vars
+
+    This option should be a vector of strings that represent Vars which
+    shouldn't be lean-compiled by Skummet. See an example [[https://github.com/clojure-android/lein-droid/wiki/Lean-compilation#howto][here]].
 
 *** :start-nrepl-server
 
