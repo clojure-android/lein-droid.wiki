@@ -291,6 +291,6 @@ different lein-droid options.
    =*warn-on-reflection*= is set to true, you will see them during project
    compilation stage. The option looks like:
 
-   #+BEGIN_SRC
+   #+BEGIN_SRC clojure
    :global-vars {*warn-on-reflection* true}
    #+END_SRC
