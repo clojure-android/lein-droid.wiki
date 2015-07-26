@@ -19,7 +19,8 @@ different lein-droid options.
     This is similar to Leiningen's own =:aot= option. This could
     either be:
 
-    - a list of namespaces to be AOT-compiled;
+    - a list of namespaces to be AOT-compiled. List can contain strings for
+      exact match, or regular expressions;
     - =:all= to AOT-compile all used namespaces;
     - =:all-with-unused= to AOT-compile all namespaces.
 
@@ -31,10 +32,10 @@ different lein-droid options.
 
 *** :aot-exclude-ns
 
-    This should be a list of namespaces not to be AOT-compiled. Most
-    of the time this lists consists of Clojure's own namespaces that
-    use JVM-specific classes. As of Clojure 1.5, excluded namespaces
-    are =clojure.parallel= and =clojure.core.reducers=.
+    This should be a list of namespaces not to be AOT-compiled. List can contain
+    strings for exact match, or regular expressions, for example
+    =:aot-exclude-ns [#"cljs-tooling\..+"]=. This option has priority over [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-aot][:aot]]
+    --- namespaces will be excluded after the include list is calculated.
 
 *** :assets-paths
 
@@ -45,7 +46,7 @@ different lein-droid options.
 
     By default lein-droid uses the latest version of Android Build
     Tools from =android-sdk-dir/build-tools/=. Use this option to
-    force a different version to be used.
+    force a specific version to be used.
 
 *** :build-type
 
@@ -59,30 +60,24 @@ different lein-droid options.
     use of multiple cores when building large projects like this:
     =["-JXmx4096M" "--num-threads=2"]=.
 
-*** :enable-dynamic-compilation
-
-    By default, =:dev= profile has this option enabled and in
-    =:release= it is disabled. You can set this option to true in
-    =:release= profile if you use dynamic compilation as your
-    application's feature (and not just for REPL development).
-
 *** :external-classes-paths
 
     This options is a list of directories with classfiles, and JARs
-    that you want to include in your classpath. Use this only for
-    libraries that aren't available in Maven repositories and Clojars
-    since it makes your project build environment-dependent.
+    that you want to include in your classpath. It is inadvisable to use this
+    option because it makes your project build environment-dependent. Consider
+    deploying your JAR libraries to [[http://stackoverflow.com/questions/25145487/local-dependencies-in-leiningen-without-creating-a-maven-repo][local Maven repository]] instead.
 
 *** :external-res-paths
 
-    Directories in which to find additional resources.
+    Directories in which to find additional resources. It is inadvisable to use
+    this option, consider [[https://github.com/clojure-android/lein-droid/wiki/Creating-AAR-libraries][packaging your resource libraries into AARs]] and using
+    them as dependencies.
 
 *** :force-dex-optimize
 
-    If you still get errors during DEXing, even with =:dex-opts=
-    changed liberally, you can set this option to true. This will
-    result in slower DEXing during debug builds but may resolve the
-    issue.
+    If you still get errors during DEXing, even with increasing memory in
+    =:dex-opts=, you can set this option to true. This will result in slower
+    DEXing during debug builds but may resolve the issue.
 
 *** :ignore-log-priority
 
@@ -143,20 +138,13 @@ different lein-droid options.
 *** :manifest-template-path
 
     Path to the Mustache template file of project's manifest file. Defaults to
-    =AndroidManifest.template.xml=.
+    =AndroidManifest.template.xml=. You can also use a solid
+    =AndroidManifest.xml= file here instead, if your manifest doesn't require
+    any templating.
 
 *** :native-libraries-paths
 
     A list of native libraries to include into your application.
-
-*** :project-dependencies
-
-    This should contain a list of paths to project you want to use as
-    dependencies.
-
-    Dependency projects are used for libraries which contain resources
-    you want to use in your application, e.g. ActionBarSherlock
-    library.
 
 *** :rename-manifest-package
 
@@ -178,13 +166,15 @@ different lein-droid options.
 
 *** :res-path
 
-    Path to resources folder. It is usually and by default ="./res"= in
-    your project root.
+    Path to resources folder. By default it is set to ="./res"=.
 
 *** :resource-jars-paths
 
-    A list of JARs which contain resources you want to include into
-    your application.
+    A list of JARs which contain resources you want to include into your
+    application. Use this option only to include JVM-style resources (obtainable
+    with =clojure.java.io/resource=), not the Android-style resources resources
+    (that need a record in =R.java=). You can also include such resources from
+    [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#wiki-dependencies][:dependencies]].
 
 *** :sdk-path
 
@@ -192,9 +182,10 @@ different lein-droid options.
     Android SDK. Its root path is where =tools=, =platform-tools= and
     other directories are.
 
-    It is a good idea to set this option in =~/.lein/profiles.clj=
-    file. This way you won't have to copy it into every project, and
-    it also make your project contain less environment-specific parts.
+    It is a good idea to set this option in =~/.lein/profiles.clj= file, in
+    [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]] profile. This way you won't have to copy it into every
+    project, and it also make your project contain less environment-specific
+    parts.
 
 *** :sigalg
 
@@ -205,10 +196,9 @@ different lein-droid options.
 
 *** :start-nrepl-server
 
-    Same as =:enable-dynamic-compilation=, set this option to true if
-    you want to start nREPL server even in release builds of your
-    application. If so, don't forget to include nrepl dependency in
-    =:release= profile.
+    Set this option to true if you want to start nREPL server even in release
+    builds of your application. If so, don't forget to include nrepl dependency
+    in =:release= profile.
 
 *** :storepass
 
@@ -220,23 +210,6 @@ different lein-droid options.
 
     If you still decide to use this option, specify it in
     =~/.lein/profiles.clj= to avoid exposing your password.
-
-*** :support-libraries
-
-    Its value should be a vector of strings which describe support
-    libraries' versions that should be included into your project.
-    Currently there are five support libraries:
-
-    - =v4=
-    - =v7-appcompat=
-    - =v7-gridlayout=
-    - =v7-mediarouter=
-    - =v13=
-
-    N.B.: I'm not sure if v7-* libraries will work this way since they
-    additionally have resources to be included. Most probably, to use
-    v7 support libraries you'll have to include them as
-    =:project-dependencies=.
 
 *** :target-version
 
@@ -260,22 +233,19 @@ different lein-droid options.
     [[https://github.com/clojure-android/lein-droid/wiki/project.clj-options#build-type][:build-type]] option. Useful to test the release builds without having to
     enter release keystore credentials.
 
-*** :use-google-api
-
-    Set this option to true if you intend to use additional Google
-    APIs like Maps or Google Play Services.
-
 ** :dependencies
 
-   This options is the same like in every other =project.clj=, it
-   should contain a vector of dependency definitions. If you want to
-   include resources from certain dependency, add =:use-resources
-   true= to the definition vector, like this:
+   This options is the same like in every other =project.clj=, it should contain
+   a vector of dependency definitions. If you want to include JVM-format
+   resources from certain dependency, add =:use-resources true= to the
+   definition vector, like this:
 
 #+begin_src clojure
 :dependencies [[org.clojure-android/clojure "1.5.1-SNAPSHOT" :use-resources true]
                ...]
 #+end_src
+
+   You can also use [[https://github.com/clojure-android/lein-droid/wiki/Tutorial#libraries-and-dependencies][AAR dependencies]] here.
 
    There are two main dependencies that are crucial for
    Clojure/Android development (you can get a working setup without
@@ -294,25 +264,13 @@ different lein-droid options.
 [[https://clojars.org/neko][https://clojars.org/neko/latest-version.svg]]
 
    Other dependencies are up to you, lein-droid allows you to use any
-   conventional Clojure libraries in your projects as long as they
-   don't require any JVM-specific classes (like sun.* package and the
-   like).
-
-** :global-vars
-
-*** ~*warn-on-reflection*~
-
-    This option is highly recommended to be enabled, since reflection
-    on Android is much slower than on JVM, and most initial
-    performance problems with Clojure/Android development come from
-    unnoticed reflection cases. If =*warn-on-reflection*= is set to
-    true, you will see them during project compilation stage.
+   conventional Clojure libraries in your projects as long as they don't require
+   any JVM-specific classes (like =sun.*= package and the like).
 
 ** :java-only
 
-   If this option is set to true, lein-droid will act like a common
-   Android build tool. Use this option if for some reason you want to
-   use lein-droid for building your regular Java/Android applications.
+   If this option is set to true, lein-droid will act like a common Android
+   build tool. Use this option for [[https://github.com/clojure-android/lein-droid/wiki/Creating-AAR-libraries#converting-an-existing-library-project][building Java-only AAR libraries]].
 
 ** :profiles
 
@@ -324,3 +282,15 @@ different lein-droid options.
 
    For more information check [[https://github.com/clojure-android/lein-droid/wiki/Profiles][Profiles]] page. It also explains how to specify
    system-wide attributes for Clojure-Android projects.
+
+** ~*warn-on-reflection*~
+
+   This option is highly recommended to be enabled, since reflection on Android
+   is much slower than on JVM, and most initial performance problems with
+   Clojure/Android development come from unnoticed reflection cases. If
+   =*warn-on-reflection*= is set to true, you will see them during project
+   compilation stage. The option looks like:
+
+   #+BEGIN_SRC
+   :global-vars {*warn-on-reflection* true}
+   #+END_SRC
