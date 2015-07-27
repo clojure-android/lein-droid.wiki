@@ -12,6 +12,7 @@
 
     - SDK version >=15 (Android 4.0.3 or higher)
     - Android Build Tools version >=20
+    - Android Support Repository
     - JDK 1.7 or higher
 
     You can specify the path to the SDK either globally in =profiles.clj= in
