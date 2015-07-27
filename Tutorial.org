@@ -8,12 +8,15 @@
 
 *** Setting the path to Android SDK
 
+    Android SDK is obtainable from [[http://developer.android.com/intl/zh-CN/sdk/index.html#Other][here]]. Download the archive for your operating system, unpack it somewhere, and run =<sdk-path>/tools/android= binary. The Android SDK Manager will open. From there you can install different SDK parts you'll need.
+
     Lein-droid and Neko have the following requirements to Android SDK:
 
     - SDK version >=15 (Android 4.0.3 or higher)
     - Android Build Tools version >=20
     - Android Support Repository
-    - JDK 1.7 or higher
+
+    You also must have exactly JDK 1.7. Neither 1.6, nor 1.8 are not supported by Android as of now.
 
     You can specify the path to the SDK either globally in =profiles.clj= in
     [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]] profile, or on the per-project basis (in =project.clj=).
