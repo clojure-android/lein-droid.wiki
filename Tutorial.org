@@ -249,6 +249,7 @@
 
     #+BEGIN_SRC clojure
     [com.android.support/appcompat-v7 "18.0.0" :extension "aar"]
+    [com.android.support/support-v4 "18.0.0"]
     #+END_SRC
 
     There are various support libraries (like =v4=, =v3=, several =v7='s) that
