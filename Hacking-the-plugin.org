@@ -49,7 +49,7 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
    Another way to use the development plugin is to modify couple of source files
    and run the lein-droid command from the project folder. Follow the below steps
    to run the source code as the lein-droid instead of maven lein-droid plugin.
-   /Note:/ Make sure the project you want to build should not be in the same folder
+   /Note:/ Make sure the project you want to build should is not in the same folder
    as lein-droid plugin source folder (i.e. lein-droid). If it's then even after
    following all the steps below, you might see path conflict errors and artifacts
    not found, and plugin unable to build.
