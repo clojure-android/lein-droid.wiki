@@ -46,15 +46,20 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
    add =[leiningen "2.5.1"]= to the dependencies (this is a workaround for a
    bug in Leiningen). Now you can jack into the plugin.
 
-   There is a function =leiningen.droid.utils/proj=. By default it reads
-   =project.clj= file of a sample project. You can modify it to read any project
+   Another way to use the development plugin is to modify couple of source files
+   and run the lein-droid command from the project folder. Follow the below steps
+   to run the source code as the lein-droid instead of maven lein-droid plugin.
+   /Note:/ Make sure the project you want to build should is not in the same folder
+   as lein-droid plugin source folder (i.e. lein-droid). If it's then even after
+   following all the steps below, you might see path conflict errors and artifacts
+   not found, and plugin unable to build.
+   1. There is a function =leiningen.droid.utils/proj=. By default it reads
+   =project.clj= file of a sample project. Modify it to read any project
    you want, so that you can call commands on your own project right from the
    REPL.
-
-   There is another secret for convenient development. If you call =lein droid
-   ...= subtasks from =lein-droid/= directory, it won't use lein-droid JAR from
-   the Maven repository, but the code from the disk. So if you go to
-   =leiningen.droid/droid= function and replace this:
+   2. Call =lein droid...= subtasks from =lein-droid/= directory, it won't use
+   lein-droid JAR from the Maven repository, but the code from the disk. 
+   3. Go to =leiningen.droid/droid= function and replace this:
 
 #+BEGIN_SRC clojure
 (some-> project
@@ -70,8 +75,10 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
         (execute-subtask cmd args))
 #+END_SRC
 
-   you'll be able to execute lein-droid subtasks from lein-droid/ folder like
+   After, this replacement droid function, would read the project file in your project
+   and override the default parameters passed in.
+   You'll be able to execute lein-droid subtasks from lein-droid/ folder like
    you are doing that from your project folder, and using the latest changes
    you've made to the plugin. But to do that you'll have to have
-   =:eval-in-leiningen= true in lein-droid's =project.clj=, so you must
+   =:eval-in-leiningen= true in lein-droid (i.e. plugin)'s =project.clj=, so you must
    comment/uncomment that line every time you restart a REPL.
