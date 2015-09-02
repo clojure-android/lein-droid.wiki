@@ -9,18 +9,15 @@ applications.
 #+BEGIN_SRC clojure
 :lean
 [:release
- {:dependencies ^:replace [[org.skummet/clojure-android "1.7.0-RC1-r2" :use-resources true]
-                           [neko/neko "4.0.0-alpha1"]]
+ {:dependencies ^:replace [[org.skummet/clojure-android "1.7.0-r1"]
+                           [neko/neko "4.0.0-alpha5"]]
   :exclusions [[org.clojure/clojure]
                [org.clojure-android/clojure]]
   :jvm-opts ["-Dclojure.compile.ignore-lean-classes=true"]
   :global-vars ^:replace {clojure.core/*warn-on-reflection* true}
   :android {:lean-compile true
-            :skummet-skip-vars ["#'neko.-utils/keyword->static-field"
-                                "#'neko.-utils/keyword->setter"
-                                "#'neko.ui.traits/get-display-metrics"
-                                "#'test.leindroid.sample.main/MainActivity-onCreate"
-                                "#'test.leindroid.sample.main/MainActivity-init"]}}]
+            :proguard-execute true
+            :proguard-conf-path "build/proguard-minify.cfg"}}]
 #+END_SRC
 
    Latest Skummet version:
@@ -33,10 +30,11 @@ applications.
    Clojure does not get included from dependencies. =:jvm-opts= line is just
    necessary. =:globar-vars= is added here because =*warn-on-reflection*= Var
    has to be namespace-qualified with Skummet. =:lean-compile= parameter is also
-   just necessary. =:skummet-skip-vars= is a list of Vars that should not be
-   lean-compiled. Besides the given list of Neko vars you should include there
-   all gen-classed methods (like the shown =-onCreate=, =init= etc) and other
-   Vars that you reference directly in one way or another.
+   just necessary. =:proguard-...= options enable [[http://proguard.sourceforge.net/][Proguard]] which reduces the APK
+   size and memory footprint.
+
+   *NB: To use Proguard you must have exactly JDK7 installed. JDK8 is not*
+   *supported by Proguard.*
 
    After you include and customize this profile, you can build your application
    with:
