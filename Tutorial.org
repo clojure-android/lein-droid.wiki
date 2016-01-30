@@ -8,7 +8,7 @@
 
 *** Setting the path to Android SDK
 
-    Android SDK is obtainable from [[http://developer.android.com/intl/zh-CN/sdk/index.html#Other][here]]. Download the archive for your operating system, unpack it somewhere, and run =<sdk-path>/tools/android= binary. The Android SDK Manager will open. From there you can install different SDK parts you'll need.
+    Android SDK is obtainable from [[http://developer.android.com/sdk/index.html#Other][here]]. Download the archive for your operating system, unpack it somewhere, and run =<sdk-path>/tools/android= binary. The Android SDK Manager will open. From there you can install different SDK parts you'll need.
 
     Lein-droid and Neko have the following requirements to Android SDK:
 
