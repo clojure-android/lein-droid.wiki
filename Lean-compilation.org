@@ -26,7 +26,7 @@ applications.
 
    Here we define a new profile called =:lean= that inherits from =:release=
    profile. It replaces the dependency list with the one having a special
-   Skummet dependency. Following =:exclusions= like makes sure that regular
+   Skummet dependency. The following =:exclusions= make sure that regular
    Clojure does not get included from dependencies. =:jvm-opts= line is just
    necessary. =:globar-vars= is added here because =*warn-on-reflection*= Var
    has to be namespace-qualified with Skummet. =:lean-compile= parameter is also
