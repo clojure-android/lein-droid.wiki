@@ -9,7 +9,7 @@ applications.
 #+BEGIN_SRC clojure
 :lean
 [:release
- {:dependencies ^:replace [[org.skummet/clojure-android "1.7.0-r1"]
+ {:dependencies ^:replace [[org.skummet/clojure "1.7.0-r1"]
                            [neko/neko "4.0.0-alpha5"]]
   :exclusions [[org.clojure/clojure]
                [org.clojure-android/clojure]]
