@@ -50,8 +50,7 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
    and run the =lein droid ...= commands from the project folder. Follow the steps below
    to make sure the sources of lein-droid are used, not a packaged jar from Clojars.
 
-   1. There is a function =leiningen.droid.utils/proj=. By default it reads
-   =project.clj= file of a sample project. Modify it to read any Android project
+   1. There is a function =leiningen.droid.utils/proj=. By default it reads =project.clj= file of a sample project. Modify it to read any Android project
    you want, so that you can call commands on your own project right from the
    REPL.
    2. Call =lein droid ...= subtasks from =lein-droid/= directory, it won't use
