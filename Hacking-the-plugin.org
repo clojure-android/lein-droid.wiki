@@ -46,9 +46,10 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
    add =[leiningen "2.5.1"]= to the dependencies (this is a workaround for a
    bug in Leiningen). Now you can jack into the plugin.
 
-   Another way to use the development plugin is to modify source files
-   and run the =lein droid ...= commands from the project folder. Follow the steps below
-   to make sure the sources of lein-droid are used, not a packaged jar from Clojars.
+   Another way to use the development plugin is to modify source files and run
+   the =lein droid ...= commands from the project folder. Follow the steps below
+   to make sure that lein-droid is load from sources, not from the packaged jar
+   from Clojars.
 
    1. There is a function =leiningen.droid.utils/proj=. By default it reads
       =project.clj= file of a sample project. Modify it to read any Android
