@@ -55,28 +55,28 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
       =project.clj= file of a sample project. Modify it to read any Android
       project you want, so that you can call commands on your own project right
       from the REPL.
-   2. Call =lein droid ...= subtasks from =lein-droid/= directory, it won't use
-      lein-droid JAR from the Maven repository, but the code from the disk.
-   3. Go to =leiningen.droid/droid= function and replace this:
+   2. Go to =leiningen.droid/droid= function and replace this:
 
-#+BEGIN_SRC clojure
-(doto project
-  sdk-sanity-check
-  extract-aar-dependencies
-  (execute-subtask cmd args))
-#+END_SRC
+      #+BEGIN_SRC clojure
+      (doto project
+        sdk-sanity-check
+        extract-aar-dependencies
+        (execute-subtask cmd args))
+      #+END_SRC
 
-   with:
+      with:
 
-#+BEGIN_SRC clojure
-(doto (proj)
-  sdk-sanity-check
-  extract-aar-dependencies
-  (execute-subtask cmd args))
-#+END_SRC
+      #+BEGIN_SRC clojure
+      (doto (proj)
+        sdk-sanity-check
+        extract-aar-dependencies
+        (execute-subtask cmd args))
+      #+END_SRC
+   3. Call =lein droid ...= subtasks from =lein-droid/= directory. This way
+      sources of the plugin will be loaded and used.
 
-   Now you are able to execute lein-droid subtasks from lein-droid/ folder like
-   you do from your project folder, and using the latest changes
-   you've made to the plugin. But to do that you'll have to have
-   =:eval-in-leiningen true= in lein-droid (i.e. plugin)'s =project.clj=, so you must
+   Now you are able to execute lein-droid subtasks from =lein-droid/= folder
+   like you do from your project folder, and using the latest changes you've
+   made to the plugin. But to do that you'll have to have =:eval-in-leiningen
+   true= in lein-droid (i.e. plugin)'s =project.clj=, so you must
    comment/uncomment that line every time you restart a REPL.
