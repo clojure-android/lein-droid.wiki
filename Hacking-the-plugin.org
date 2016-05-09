@@ -41,7 +41,7 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
 
 ** Dev environment
 
-   You can develop lein-droid using the CIDER or any other REPL provider. If
+   You can develop lein-droid using CIDER or any other REPL provider. If
    used with CIDER, you'd have to comment =:eval-in-leiningen true= line, and
    add =[leiningen "2.5.1"]= to the dependencies (this is a workaround for a
    bug in Leiningen). Now you can jack into the plugin.
