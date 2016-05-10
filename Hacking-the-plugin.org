@@ -46,34 +46,27 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
    add =[leiningen "2.5.1"]= to the dependencies (this is a workaround for a
    bug in Leiningen). Now you can jack into the plugin.
 
-   Another way to use the development plugin is to modify source files and run
-   the =lein droid ...= commands from the project folder. Follow the steps below
-   to make sure that lein-droid is load from sources, not from the packaged jar
-   from Clojars.
+   Another way to use the development plugin is to set some environment
+   variables (LEIN_DROID_PROFILES and LEIN_DROID_PROJECT) and run
+   the =lein droid ...= commands from the plugin folder. To make sure that
+   lein-droid is loaded from sources and not from the packaged jar from Clojars:
 
-   1. There is a function =leiningen.droid.utils/proj=. By default it reads
-      =project.clj= file of a sample project. Modify it to read any Android
-      project you want, so that you can call commands on your own project right
-      from the REPL.
-   2. Go to =leiningen.droid/droid= function and replace this:
+   1. Determine which profile(s) to use (e.g. dev) and the full path to
+      a Clojure on Android project.
 
-      #+BEGIN_SRC clojure
-      (doto project
-        sdk-sanity-check
-        extract-aar-dependencies
-        (execute-subtask cmd args))
-      #+END_SRC
+   2. Call =lein droid ...= subtasks from =lein-droid/= directory with
+      the environment variables LEIN_DROID_PROFILES and LEIN_DROID_PROJECT
+      set appropriately.  This way sources of the plugin will be loaded and
+      used.
 
-      with:
+   For example (assuming lein-droid and foreclojure-android source directories
+   live under ~/src):
 
-      #+BEGIN_SRC clojure
-      (doto (proj)
-        sdk-sanity-check
-        extract-aar-dependencies
-        (execute-subtask cmd args))
-      #+END_SRC
-   3. Call =lein droid ...= subtasks from =lein-droid/= directory. This way
-      sources of the plugin will be loaded and used.
+     $ cd ~/src/lein-droid
+
+     $ LEIN_DROID_PROFILES=dev \
+       LEIN_DROID_PROJECT=$HOME/src/foreclojure-android/project.clj \
+       lein do clean, droid clean, droid doall
 
    Now you are able to execute lein-droid subtasks from =lein-droid/= folder
    like you do from your project folder, and using the latest changes you've
