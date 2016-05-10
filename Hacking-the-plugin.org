@@ -62,11 +62,11 @@ lein-droid, experiment with it, implement new features, fix bugs etc.
    For example (assuming lein-droid and foreclojure-android source directories
    live under ~/src):
 
-     $ cd ~/src/lein-droid
+     : cd ~/src/lein-droid
 
-     $ LEIN_DROID_PROFILES=dev \
-       LEIN_DROID_PROJECT=$HOME/src/foreclojure-android/project.clj \
-       lein do clean, droid clean, droid doall
+     : LEIN_DROID_PROFILES=dev \
+     : LEIN_DROID_PROJECT=$HOME/src/foreclojure-android/project.clj \
+     : lein do clean, droid clean, droid doall
 
    Now you are able to execute lein-droid subtasks from =lein-droid/= folder
    like you do from your project folder, and using the latest changes you've
