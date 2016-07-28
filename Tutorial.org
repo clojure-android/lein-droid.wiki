@@ -2,7 +2,7 @@
 
    Lein-droid is a plugin for [[http://leiningen.org/][Leiningen]], so you should make sure you have
    Leiningen 2.3 or higher installed. This is all installation you have to do.
-   When you create a new project with =lein droid new <project-name> <package-name> [optional-args]=, the template will be
+   When you create a new project with =lein new droid <project-name> <package-name> [optional-args]=, the template will be
    downloaded automatically, and inside the project folder lein-droid will be
    already available.
 
