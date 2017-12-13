@@ -74,7 +74,7 @@
    Optional arguments:
 
    - =:activity= --- name of the main Activity class in the application.
-   - =:target-sdk= --- version of Android you want to compiler the app against.
+   - =:target-sdk= --- version of Android you want to compile the app against.
    - =:min-sdk= --- minimal Android version your app still supports.
    - =:app-name= --- name of the application as seen in the App Drawer.
 
