@@ -16,7 +16,7 @@
     - Android Build Tools version >=20
     - Android Support Repository
 
-    You also must have exactly JDK 1.7. Neither 1.6, nor 1.8 are not supported by Android as of now.
+    You also must have exactly JDK 1.7. Neither 1.6, nor 1.8 are supported by Android as of now.
 
     You can specify the path to the SDK either globally in =profiles.clj= in
     [[https://github.com/clojure-android/lein-droid/wiki/Profiles#android-common][:android-common]] profile, or on the per-project basis (in =project.clj=).
@@ -99,7 +99,7 @@
    : lein droid doall
 
    This is the command to go from source code to the application running on your
-   device with the REPL ready. You'll use it most of the time when fine-grained
+   device with the REPL ready. You'll use it most of the time when a fine-grained
    build process is not necessary. In case it is, next paragraphs describe the
    build process step-by-step.
 
@@ -113,7 +113,7 @@
    available), and all the Clojure files including all dependencies. This takes
    a while for the first time, but subsequent compilations will be much faster.
 
-   After the compilation a DEX file is created. This is also quite
+   After the compilation a DEX file is created. This is also a quite
    time-consuming operation, it fully loads CPU and may last for about a minute.
    The good thing is that you won't have to do it often since you'll have a REPL
    available.
@@ -158,7 +158,7 @@
    : lein droid forward-port
 
    This command binds the port on the device to the port on the computer (by
-   default they are both 9999). At this point you can connect to the REPL from
+   default they are both 9999). At this point, you can connect to the REPL from
    any editor/IDE that supports nREPL. Or you can enter the REPL directly from
    the console:
 
@@ -182,7 +182,7 @@
 
 *** Choosing the device
 
-    By default if you have only one device/emulator currently attached to your
+    By default, if you have only one device/emulator currently attached to your
     computer, the tasks =install=, =run= and =forward-port= will run against it.
     If there are multiple devices attached you will be prompted to choose the
     correct device from the list.
